@@ -1,0 +1,31 @@
+Stack Pattern
+│
+├── Basic Stack Simulation
+│   ├── Valid Parentheses
+│   ├── Implement Stack Using Queue
+│   └── Min Stack
+│
+├── Expression Evaluation
+│   ├── Infix → Postfix / Prefix
+│   ├── Evaluate Reverse Polish Notation
+│   └── Basic Calculator Series
+│
+├── Monotonic Stack
+│   ├── Next Greater Element
+│   ├── Daily Temperatures
+│   ├── Stock Span Problem
+│   └── Largest Rectangle in Histogram
+│
+├── Stack + Greedy
+│   ├── Remove K Digits
+│   ├── Remove Duplicate Letters
+│   └── Build Smallest Subsequence
+│
+├── Stack + String Processing
+│   ├── Decode String
+│   ├── Simplify Path
+│   └── Remove Adjacent Duplicates
+│
+└── Stack + DFS Simulation
+    ├── Iterative Tree Traversals
+    └── Backtracking Simulation

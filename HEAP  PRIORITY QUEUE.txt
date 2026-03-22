@@ -1,0 +1,23 @@
+Heap Pattern
+│
+├── K-Element Problems
+│   ├── Kth Largest Element
+│   ├── Top K Frequent Elements
+│   └── K Closest Points
+│
+├── Streaming Problems
+│   ├── Median From Data Stream
+│   └── Continuous Kth Largest
+│
+├── Merge Problems
+│   ├── Merge K Sorted Lists
+│   └── Merge K Sorted Arrays
+│
+├── Greedy + Heap
+│   ├── Task Scheduler
+│   ├── Reorganize String
+│   └── Minimum Meeting Rooms
+│
+└── Scheduling Problems
+    ├── CPU Scheduling
+    └── Event Timeline Problems

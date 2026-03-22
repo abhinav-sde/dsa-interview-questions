@@ -1,0 +1,19 @@
+Hashing Pattern
+│
+├── Frequency Counting
+│   ├── Two Sum
+│   ├── Group Anagrams
+│   └── Top K Frequent Elements
+│
+├── Prefix Sum + HashMap
+│   ├── Subarray Sum Equals K
+│   ├── Continuous Subarray Sum
+│   └── Longest Subarray Problems
+│
+├── Caching / Design
+│   ├── LRU Cache
+│   └── LFU Cache
+│
+└── Randomization + Hashing
+    ├── Insert Delete GetRandom
+    └── Random Pick Index

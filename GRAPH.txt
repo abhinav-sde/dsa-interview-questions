@@ -1,0 +1,39 @@
+Graph Pattern
+│
+├── Graph Traversal
+│   ├── BFS
+│   └── DFS
+│
+├── Connectivity Problems
+│   ├── Number of Islands
+│   ├── Connected Components
+│   └── Friend Circles
+│
+├── Cycle Detection
+│   ├── Directed Graph Cycle
+│   ├── Undirected Graph Cycle
+│   └── Course Schedule
+│
+├── Topological Sorting
+│   ├── Course Schedule II
+│   └── Alien Dictionary
+│
+├── Shortest Path Algorithms
+│   ├── Dijkstra
+│   ├── Bellman Ford
+│   ├── Floyd Warshall
+│   └── BFS Shortest Path
+│
+├── Minimum Spanning Tree
+│   ├── Kruskal
+│   └── Prim
+│
+├── Union Find / DSU
+│   ├── Redundant Connection
+│   ├── Number of Provinces
+│   └── Accounts Merge
+│
+└── Advanced Graph
+    ├── Strongly Connected Components
+    ├── Bridges and Articulation Points
+    └── Network Flow

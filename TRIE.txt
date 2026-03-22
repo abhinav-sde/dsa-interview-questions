@@ -1,0 +1,15 @@
+Trie Pattern
+│
+├── Prefix Searching
+│   ├── Implement Trie
+│   ├── Search Suggestions
+│   └── Longest Common Prefix
+│
+├── Word Search
+│   ├── Word Search II
+│   └── Dictionary Search
+│
+└── Bitwise Trie
+    ├── Maximum XOR Pair
+    └── XOR Queries
+

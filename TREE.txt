@@ -1,0 +1,42 @@
+Tree Pattern
+│
+├── Traversal Techniques
+│   ├── DFS Traversals
+│   │   ├── Preorder
+│   │   ├── Inorder
+│   │   └── Postorder
+│   │
+│   └── BFS Traversal
+│       └── Level Order Variants
+│
+├── Tree Construction
+│   ├── Build from Traversals
+│   ├── Serialize / Deserialize
+│   └── Convert Structures
+│
+├── Binary Search Tree Patterns
+│   ├── Validate BST
+│   ├── Kth Smallest
+│   ├── Insert/Delete BST
+│   └── Lowest Common Ancestor
+│
+├── Path Problems
+│   ├── Root to Leaf Path Sum
+│   ├── Maximum Path Sum
+│   ├── Diameter of Tree
+│   └── Path Enumeration
+│
+├── Tree DP
+│   ├── House Robber III
+│   ├── Binary Tree Cameras
+│   └── Max Independent Set
+│
+├── Subtree & Structural Matching
+│   ├── Same Tree
+│   ├── Subtree Detection
+│   └── Symmetric Tree
+│
+└── Advanced Tree Structures
+    ├── Segment Trees
+    ├── Fenwick Tree (BIT)
+    └── Trie

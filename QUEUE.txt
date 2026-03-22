@@ -1,0 +1,24 @@
+Queue Pattern
+│
+├── Basic Queue Design
+│   ├── Implement Queue Using Stacks
+│   └── Design Circular Queue
+│
+├── BFS / Level Order Processing
+│   ├── Binary Tree Level Order
+│   ├── Rotting Oranges
+│   └── Shortest Path in Grid
+│
+├── Sliding Window + Deque
+│   ├── Sliding Window Maximum
+│   ├── Shortest Subarray With Sum ≥ K
+│   └── Longest Continuous Subarray
+│
+├── Multi-Source BFS
+│   ├── 01 Matrix
+│   ├── Walls and Gates
+│   └── Map Distance Problems
+│
+└── Priority Queue Extension
+    ├── Task Scheduler
+    └── Reorganize String
