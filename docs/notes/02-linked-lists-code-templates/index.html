@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="🔗 Linked List - Code Templates" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>🔗 Linked List - Code Templates — DSA Interview Notes</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">DSA Interview Notes</span>
+          <span class="brand-tagline">Patterns · Templates · Practice</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/01-arrays-strings/index.html" title="01_Arrays_Strings">T1</a></li><li><a class="nav-link active" href="../../tracks/02-linked-lists/index.html" title="02_Linked_Lists">T2</a></li><li><a class="nav-link" href="../../tracks/03-stack/index.html" title="03_Stack">T3</a></li><li><a class="nav-link" href="../../tracks/04-queue/index.html" title="04_Queue">T4</a></li><li><a class="nav-link" href="../../tracks/05-recursion-backtracking/index.html" title="05_Recursion_Backtracking">T5</a></li><li><a class="nav-link" href="../../tracks/06-tree/index.html" title="06_Tree">T6</a></li><li><a class="nav-link" href="../../tracks/07-graph/index.html" title="07_Graph">T7</a></li><li><a class="nav-link" href="../../tracks/08-heap-priorityqueue/index.html" title="08_Heap_PriorityQueue">T8</a></li><li><a class="nav-link" href="../../tracks/09-hashing/index.html" title="09_Hashing">T9</a></li><li><a class="nav-link" href="../../tracks/10-trie/index.html" title="10_Trie">T10</a></li><li><a class="nav-link" href="../../tracks/11-dynamic-programming/index.html" title="11_Dynamic_Programming">T11</a></li><li><a class="nav-link" href="../../tracks/12-greedy/index.html" title="12_Greedy">T12</a></li><li><a class="nav-link" href="../../tracks/13-sorting-searching/index.html" title="13_Sorting_Searching">T13</a></li><li><a class="nav-link" href="../../tracks/14-bit-manipulation/index.html" title="14_Bit_Manipulation">T14</a></li><li><a class="nav-link" href="../../tracks/15-math-number-theory/index.html" title="15_Math_Number_Theory">T15</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T16</a></li><li><a class="nav-link" href="../../tracks/resources/index.html" title="_Resources">T17</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/01-arrays-strings/index.html">01_Arrays_Strings</a></li><li><a class="mobile-nav-link active" href="../../tracks/02-linked-lists/index.html">02_Linked_Lists</a></li><li><a class="mobile-nav-link" href="../../tracks/03-stack/index.html">03_Stack</a></li><li><a class="mobile-nav-link" href="../../tracks/04-queue/index.html">04_Queue</a></li><li><a class="mobile-nav-link" href="../../tracks/05-recursion-backtracking/index.html">05_Recursion_Backtracking</a></li><li><a class="mobile-nav-link" href="../../tracks/06-tree/index.html">06_Tree</a></li><li><a class="mobile-nav-link" href="../../tracks/07-graph/index.html">07_Graph</a></li><li><a class="mobile-nav-link" href="../../tracks/08-heap-priorityqueue/index.html">08_Heap_PriorityQueue</a></li><li><a class="mobile-nav-link" href="../../tracks/09-hashing/index.html">09_Hashing</a></li><li><a class="mobile-nav-link" href="../../tracks/10-trie/index.html">10_Trie</a></li><li><a class="mobile-nav-link" href="../../tracks/11-dynamic-programming/index.html">11_Dynamic_Programming</a></li><li><a class="mobile-nav-link" href="../../tracks/12-greedy/index.html">12_Greedy</a></li><li><a class="mobile-nav-link" href="../../tracks/13-sorting-searching/index.html">13_Sorting_Searching</a></li><li><a class="mobile-nav-link" href="../../tracks/14-bit-manipulation/index.html">14_Bit_Manipulation</a></li><li><a class="mobile-nav-link" href="../../tracks/15-math-number-theory/index.html">15_Math_Number_Theory</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/resources/index.html">_Resources</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/02-linked-lists/index.html">02_Linked_Lists</a> / <span>🔗 Linked List - Code Templates</span></p>
+        <article class="prose"><h1 id="linked-list-code-templates">🔗 Linked List - Code Templates</h1>
+<p>Quick-reference code snippets for common linked list operations. Copy and modify as needed!</p>
+<hr />
+<h2 id="basic-node-definition">Basic Node Definition</h2>
+<h3 id="c-implementation">C++ Implementation</h3>
+<pre><code>struct ListNode {
+    int val;
+    ListNode *next;
+    ListNode() : val(0), next(nullptr) {}
+    ListNode(int x) : val(x), next(nullptr) {}
+    ListNode(int x, ListNode *next) : val(x), next(next) {}
+};</code></pre>
+<hr />
+<h2 id="template-1-traversal">Template 1: Traversal</h2>
+<pre><code>void traverse(ListNode* head) {
+    ListNode* current = head;
+    while (current) {
+        // Process current-&gt;val
+        std::cout &lt;&lt; current-&gt;val &lt;&lt; std::endl;
+        current = current-&gt;next;
+    }
+}</code></pre>
+<hr />
+<h2 id="template-2-reverse-linked-list-iterative">Template 2: Reverse Linked List (Iterative)</h2>
+<pre><code>ListNode* reverseList(ListNode* head) {
+    ListNode* prev = nullptr;
+    ListNode* curr = head;
+    
+    while (curr) {
+        ListNode* next_temp = curr-&gt;next;  // Save next
+        curr-&gt;next = prev;                 // Reverse link
+        prev = curr;                       // Move prev forward
+        curr = next_temp;                  // Move curr forward
+    }
+    
+    return prev;  // New head
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(1)</p>
+<hr />
+<h2 id="template-3-reverse-linked-list-recursive">Template 3: Reverse Linked List (Recursive)</h2>
+<pre><code>ListNode* reverseListRecursive(ListNode* head) {
+    if (!head || !head-&gt;next) {
+        return head;
+    }
+    
+    ListNode* new_head = reverseListRecursive(head-&gt;next);
+    head-&gt;next-&gt;next = head;
+    head-&gt;next = nullptr;
+    
+    return new_head;
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(n) recursive stack</p>
+<hr />
+<h2 id="template-4-fast-slow-pointers-find-middle">Template 4: Fast &amp; Slow Pointers (Find Middle)</h2>
+<pre><code>ListNode* middleNode(ListNode* head) {
+    ListNode *slow = head, *fast = head;
+    
+    while (fast &amp;&amp; fast-&gt;next) {
+        slow = slow-&gt;next;
+        fast = fast-&gt;next-&gt;next;
+    }
+    
+    return slow;  // Middle node
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(1)</p>
+<hr />
+<h2 id="template-5-fast-slow-pointers-cycle-detection">Template 5: Fast &amp; Slow Pointers (Cycle Detection)</h2>
+<pre><code>bool hasCycle(ListNode* head) {
+    if (!head || !head-&gt;next) {
+        return false;
+    }
+    
+    ListNode *slow = head, *fast = head;
+    
+    while (fast &amp;&amp; fast-&gt;next) {
+        slow = slow-&gt;next;
+        fast = fast-&gt;next-&gt;next;
+        
+        if (slow == fast) {
+            return true;
+        }
+    }
+    
+    return false;
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(1)</p>
+<hr />
+<h2 id="template-6-find-cycle-start">Template 6: Find Cycle Start</h2>
+<pre><code>ListNode* detectCycle(ListNode* head) {
+    if (!head) return nullptr;
+    
+    ListNode *slow = head, *fast = head;
+    
+    // Find if cycle exists
+    while (fast &amp;&amp; fast-&gt;next) {
+        slow = slow-&gt;next;
+        fast = fast-&gt;next-&gt;next;
+        
+        if (slow == fast) {
+            // Cycle found, find start
+            slow = head;
+            while (slow != fast) {
+                slow = slow-&gt;next;
+                fast = fast-&gt;next;
+            }
+            return slow;
+        }
+    }
+    
+    return nullptr;
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(1)</p>
+<hr />
+<h2 id="template-7-remove-nth-node-from-end">Template 7: Remove Nth Node from End</h2>
+<pre><code>ListNode* removeNthFromEnd(ListNode* head, int n) {
+    ListNode* dummy = new ListNode(0, head);
+    ListNode *first = dummy, *second = dummy;
+    
+    // Move first n+1 steps ahead
+    for (int i = 0; i &lt;= n; i++) {
+        first = first-&gt;next;
+    }
+    
+    // Move both until first reaches end
+    while (first) {
+        first = first-&gt;next;
+        second = second-&gt;next;
+    }
+    
+    // Remove nth node
+    ListNode* to_delete = second-&gt;next;
+    second-&gt;next = second-&gt;next-&gt;next;
+    delete to_delete; // Best practice to free memory
+    
+    ListNode* new_head = dummy-&gt;next;
+    delete dummy;
+    return new_head;
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(1)</p>
+<hr />
+<h2 id="template-8-merge-two-sorted-lists">Template 8: Merge Two Sorted Lists</h2>
+<pre><code>ListNode* mergeTwoLists(ListNode* l1, ListNode* l2) {
+    ListNode* dummy = new ListNode(0);
+    ListNode* curr = dummy;
+    
+    while (l1 &amp;&amp; l2) {
+        if (l1-&gt;val &lt;= l2-&gt;val) {
+            curr-&gt;next = l1;
+            l1 = l1-&gt;next;
+        } else {
+            curr-&gt;next = l2;
+            l2 = l2-&gt;next;
+        }
+        curr = curr-&gt;next;
+    }
+    
+    // Attach remaining
+    curr-&gt;next = l1 ? l1 : l2;
+    
+    ListNode* result = dummy-&gt;next;
+    delete dummy;
+    return result;
+}</code></pre>
+<p><strong>Time</strong>: O(n + m) | <strong>Space</strong>: O(1)</p>
+<hr />
+<h2 id="template-9-merge-k-sorted-lists-min-heap">Template 9: Merge K Sorted Lists (Min Heap)</h2>
+<pre><code>struct Compare {
+    bool operator()(ListNode* a, ListNode* b) {
+        return a-&gt;val &gt; b-&gt;val;
+    }
+};
+
+ListNode* mergeKLists(std::vector&lt;ListNode*&gt;&amp; lists) {
+    std::priority_queue&lt;ListNode*, std::vector&lt;ListNode*&gt;, Compare&gt; min_heap;
+    
+    for (ListNode* list : lists) {
+        if (list) min_heap.push(list);
+    }
+    
+    ListNode* dummy = new ListNode(0);
+    ListNode* curr = dummy;
+    
+    while (!min_heap.empty()) {
+        ListNode* node = min_heap.top();
+        min_heap.pop();
+        
+        curr-&gt;next = node;
+        curr = curr-&gt;next;
+        
+        if (node-&gt;next) {
+            min_heap.push(node-&gt;next);
+        }
+    }
+    
+    ListNode* result = dummy-&gt;next;
+    delete dummy;
+    return result;
+}</code></pre>
+<p><strong>Time</strong>: O(N log k) | <strong>Space</strong>: O(k)</p>
+<hr />
+<h2 id="template-10-palindrome-check">Template 10: Palindrome Check</h2>
+<pre><code>bool isPalindrome(ListNode* head) {
+    if (!head || !head-&gt;next) return true;
+    
+    // Find middle
+    ListNode *slow = head, *fast = head;
+    while (fast-&gt;next &amp;&amp; fast-&gt;next-&gt;next) {
+        slow = slow-&gt;next;
+        fast = fast-&gt;next-&gt;next;
+    }
+    
+    // Reverse second half
+    ListNode* second = reverseListInternal(slow-&gt;next);
+    
+    // Compare
+    ListNode *p1 = head, *p2 = second;
+    while (p2) {
+        if (p1-&gt;val != p2-&gt;val) return false;
+        p1 = p1-&gt;next;
+        p2 = p2-&gt;next;
+    }
+    
+    return true;
+}
+
+ListNode* reverseListInternal(ListNode* head) {
+    ListNode *prev = nullptr;
+    while (head) {
+        ListNode* next_temp = head-&gt;next;
+        head-&gt;next = prev;
+        prev = head;
+        head = next_temp;
+    }
+    return prev;
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(1)</p>
+<hr />
+<h2 id="template-11-reorder-list-l0-ln-l1-ln-1">Template 11: Reorder List (L0→Ln→L1→Ln-1...)</h2>
+<pre><code>void reorderList(ListNode* head) {
+    if (!head || !head-&gt;next) return;
+    
+    // Find middle
+    ListNode *slow = head, *fast = head;
+    while (fast-&gt;next &amp;&amp; fast-&gt;next-&gt;next) {
+        slow = slow-&gt;next;
+        fast = fast-&gt;next-&gt;next;
+    }
+    
+    // Reverse second half
+    ListNode* second = reverseList(slow-&gt;next);
+    slow-&gt;next = nullptr;
+    
+    // Merge alternately
+    ListNode* first = head;
+    while (second) {
+        ListNode *temp1 = first-&gt;next, *temp2 = second-&gt;next;
+        first-&gt;next = second;
+        second-&gt;next = temp1;
+        first = temp1;
+        second = temp2;
+    }
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(1)</p>
+<hr />
+<h2 id="template-12-partition-list">Template 12: Partition List</h2>
+<pre><code>ListNode* partition(ListNode* head, int x) {
+    ListNode* before_head = new ListNode(0);
+    ListNode* after_head = new ListNode(0);
+    ListNode* before = before_head;
+    ListNode* after = after_head;
+    
+    while (head) {
+        if (head-&gt;val &lt; x) {
+            before-&gt;next = head;
+            before = before-&gt;next;
+        } else {
+            after-&gt;next = head;
+            after = after-&gt;next;
+        }
+        head = head-&gt;next;
+    }
+    
+    after-&gt;next = nullptr;
+    before-&gt;next = after_head-&gt;next;
+    
+    ListNode* result = before_head-&gt;next;
+    delete before_head;
+    delete after_head;
+    return result;
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(1)</p>
+<hr />
+<h2 id="template-13-sort-list-merge-sort">Template 13: Sort List (Merge Sort)</h2>
+<pre><code>ListNode* sortList(ListNode* head) {
+    if (!head || !head-&gt;next) return head;
+    
+    // Find middle
+    ListNode *slow = head, *fast = head-&gt;next;
+    while (fast &amp;&amp; fast-&gt;next) {
+        slow = slow-&gt;next;
+        fast = fast-&gt;next-&gt;next;
+    }
+    
+    // Split
+    ListNode* mid = slow-&gt;next;
+    slow-&gt;next = nullptr;
+    
+    // Recursively sort
+    ListNode* left = sortList(head);
+    ListNode* right = sortList(mid);
+    
+    // Merge
+    return merge(left, right);
+}
+
+ListNode* merge(ListNode* l1, ListNode* l2) {
+    ListNode* dummy = new ListNode(0);
+    ListNode* curr = dummy;
+    
+    while (l1 &amp;&amp; l2) {
+        if (l1-&gt;val &lt;= l2-&gt;val) {
+            curr-&gt;next = l1;
+            l1 = l1-&gt;next;
+        } else {
+            curr-&gt;next = l2;
+            l2 = l2-&gt;next;
+        }
+        curr = curr-&gt;next;
+    }
+    
+    curr-&gt;next = l1 ? l1 : l2;
+    ListNode* result = dummy-&gt;next;
+    delete dummy;
+    return result;
+}</code></pre>
+<p><strong>Time</strong>: O(n log n) | <strong>Space</strong>: O(log n)</p>
+<hr />
+<h2 id="template-14-copy-list-with-random-pointer">Template 14: Copy List with Random Pointer</h2>
+<pre><code>struct Node {
+    int val;
+    Node* next;
+    Node* random;
+    Node(int _val) : val(_val), next(nullptr), random(nullptr) {}
+};
+
+Node* copyRandomList(Node* head) {
+    if (!head) return nullptr;
+    
+    // Step 1: Create copy nodes interleaved
+    Node* curr = head;
+    while (curr) {
+        Node* copy = new Node(curr-&gt;val);
+        copy-&gt;next = curr-&gt;next;
+        curr-&gt;next = copy;
+        curr = copy-&gt;next;
+    }
+    
+    // Step 2: Assign random pointers
+    curr = head;
+    while (curr) {
+        if (curr-&gt;random) {
+            curr-&gt;next-&gt;random = curr-&gt;random-&gt;next;
+        }
+        curr = curr-&gt;next-&gt;next;
+    }
+    
+    // Step 3: Separate lists
+    curr = head;
+    Node* copy_head = head-&gt;next;
+    while (curr) {
+        Node* copy = curr-&gt;next;
+        curr-&gt;next = copy-&gt;next;
+        curr = curr-&gt;next;
+        if (curr) {
+            copy-&gt;next = curr-&gt;next;
+        }
+    }
+    
+    return copy_head;
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(1)</p>
+<hr />
+<h2 id="template-15-swap-nodes-in-pairs">Template 15: Swap Nodes in Pairs</h2>
+<pre><code>ListNode* swapPairs(ListNode* head) {
+    ListNode* dummy = new ListNode(0, head);
+    ListNode* prev = dummy;
+    
+    while (prev-&gt;next &amp;&amp; prev-&gt;next-&gt;next) {
+        ListNode* first = prev-&gt;next;
+        ListNode* second = prev-&gt;next-&gt;next;
+        
+        // Swap
+        first-&gt;next = second-&gt;next;
+        second-&gt;next = first;
+        prev-&gt;next = second;
+        
+        // Move prev
+        prev = first;
+    }
+    
+    ListNode* result = dummy-&gt;next;
+    delete dummy;
+    return result;
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(1)</p>
+<hr />
+<h2 id="template-16-reverse-between-m-n">Template 16: Reverse Between (m, n)</h2>
+<pre><code>ListNode* reverseBetween(ListNode* head, int left, int right) {
+    if (!head || left == right) return head;
+    
+    ListNode* dummy = new ListNode(0, head);
+    ListNode* prev = dummy;
+    
+    // Move to position before left
+    for (int i = 0; i &lt; left - 1; i++) {
+        prev = prev-&gt;next;
+    }
+    
+    // Reverse from left to right
+    ListNode* curr = prev-&gt;next;
+    for (int i = 0; i &lt; right - left; i++) {
+        ListNode* next_temp = curr-&gt;next;
+        curr-&gt;next = next_temp-&gt;next;
+        next_temp-&gt;next = prev-&gt;next;
+        prev-&gt;next = next_temp;
+    }
+    
+    ListNode* result = dummy-&gt;next;
+    delete dummy;
+    return result;
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(1)</p>
+<hr />
+<h2 id="template-17-lru-cache-linked-list-hashmap">Template 17: LRU Cache (Linked List + HashMap)</h2>
+<pre><code>struct CacheNode {
+    int key, val;
+    CacheNode *prev, *next;
+    CacheNode(int k, int v) : key(k), val(v), prev(nullptr), next(nullptr) {}
+};
+
+class LRUCache {
+    int capacity;
+    std::unordered_map&lt;int, CacheNode*&gt; cache;
+    CacheNode *head, *tail;
+    
+    void _remove(CacheNode* node) {
+        node-&gt;prev-&gt;next = node-&gt;next;
+        node-&gt;next-&gt;prev = node-&gt;prev;
+    }
+    
+    void _add(CacheNode* node) {
+        CacheNode* prev = tail-&gt;prev;
+        prev-&gt;next = node;
+        node-&gt;prev = prev;
+        node-&gt;next = tail;
+        tail-&gt;prev = node;
+    }
+    
+public:
+    LRUCache(int cap) : capacity(cap) {
+        head = new CacheNode(0, 0);
+        tail = new CacheNode(0, 0);
+        head-&gt;next = tail;
+        tail-&gt;prev = head;
+    }
+    
+    int get(int key) {
+        if (cache.count(key)) {
+            CacheNode* node = cache[key];
+            _remove(node);
+            _add(node);
+            return node-&gt;val;
+        }
+        return -1;
+    }
+    
+    void put(int key, int value) {
+        if (cache.count(key)) {
+            _remove(cache[key]);
+            delete cache[key];
+        }
+        
+        CacheNode* node = new CacheNode(key, value);
+        _add(node);
+        cache[key] = node;
+        
+        if (cache.size() &gt; capacity) {
+            CacheNode* lru = head-&gt;next;
+            _remove(lru);
+            cache.erase(lru-&gt;key);
+            delete lru;
+        }
+    }
+};</code></pre>
+<hr />
+<h2 id="common-edge-cases-to-handle">Common Edge Cases to Handle</h2>
+<pre><code># Always check
+if not head:
+    return None  # or appropriate default
+
+if not head.next:
+    return head  # single node case
+
+# Use dummy node to simplify
+dummy = ListNode(0, head)
+# ... operations ...
+return dummy.next</code></pre>
+<hr />
+<h2 id="pro-tips">Pro Tips</h2>
+<ol>
+<li><strong>Dummy Node</strong>: Use when head might change (merge, remove)</li>
+<li><strong>Three Pointers</strong>: Standard for reversal (prev, curr, next)</li>
+<li><strong>Fast &amp; Slow</strong>: Always for cycle/middle detection</li>
+<li><strong>Draw It</strong>: Visualize pointer movements before coding</li>
+</ol>
+<hr />
+<p><a href="./Patterns.md">← Back to Patterns</a> | <a href="./Practice_Problems.md">Next: Practice Problems →</a></p></article>
+        <div class="pager">
+          <a href="../01-arrays-strings-readme/index.html">← 📊 Arrays &amp; Strings - Complete Guide</a>
+          <a href="../02-linked-lists-interview-faqs/index.html">🔗 Linked Lists - Interview FAQs →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>DSA Interview Notes is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"📊 Arrays & Strings Patterns - Detailed Guide","track":"01_Arrays_Strings","text":"# 📊 Arrays & Strings Patterns - Detailed Guide Based on the most common interview patterns. --- ## Pattern 1: Two Pointers ### 1.1 Opposite Direction (Left-Right) **Concept**: One","url":"../01-arrays-strings-patterns/index.html"},{"title":"📊 Arrays & Strings - Complete Guide","track":"01_Arrays_Strings","text":"# 📊 Arrays & Strings - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [Common Patterns](#common-patterns) - [Files in This Topic]","url":"../01-arrays-strings-readme/index.html"},{"title":"🔗 Linked List - Code Templates","track":"02_Linked_Lists","text":"# 🔗 Linked List - Code Templates Quick-reference code snippets for common linked list operations. Copy and modify as needed! --- ## Basic Node Definition ### C++ Implementation ``","url":"./index.html"},{"title":"🔗 Linked Lists - Interview FAQs","track":"02_Linked_Lists","text":"# 🔗 Linked Lists - Interview FAQs Common interview questions and best answers about linked lists. --- ## Conceptual Questions ### Q1: What is a linked list? How does it differ fro","url":"../02-linked-lists-interview-faqs/index.html"},{"title":"🔗 Linked List Patterns - Detailed Guide","track":"02_Linked_Lists","text":"# 🔗 Linked List Patterns - Detailed Guide ## Pattern Categories ### 1. Core Manipulation ### 2. Reversal Patterns ### 3. Two-Pointer Strategies ### 4. Merge & Partition ### 5. Sor","url":"../02-linked-lists-patterns/index.html"},{"title":"🔗 Linked Lists - Practice Problems","track":"02_Linked_Lists","text":"# 🔗 Linked Lists - Practice Problems Problems organized by pattern and difficulty level. --- ## Pattern 1: Core Manipulation ### Traversal & Cleanup | # | Problem | Difficulty | L","url":"../02-linked-lists-practice-problems/index.html"},{"title":"🔗 Linked Lists - Complete Guide","track":"02_Linked_Lists","text":"# 🔗 Linked Lists - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [When to Use](#when-to-use) - [Common Patterns](#common-pattern","url":"../02-linked-lists-readme/index.html"},{"title":"🥞 Stack - Complete Guide","track":"03_Stack","text":"# 🥞 Stack - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [Common Patterns](#common-patterns) - [Files in This Topic](#files-in-","url":"../03-stack-readme/index.html"},{"title":"🎯 Queue - Complete Guide","track":"04_Queue","text":"# 🎯 Queue - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [Common Patterns](#common-patterns) - [Files in This Topic](#files-in-","url":"../04-queue-readme/index.html"},{"title":"🔄 Recursion & Backtracking - Complete Guide","track":"05_Recursion_Backtracking","text":"# 🔄 Recursion & Backtracking - Complete Guide ## 📋 Overview **Recursion**: A function that calls itself to solve smaller instances of the same problem. **Backtracking**: Systemat","url":"../05-recursion-backtracking-readme/index.html"},{"title":"🌳 Tree - Complete Guide","track":"06_Tree","text":"# 🌳 Tree - Complete Guide ## 📋 Overview Trees are hierarchical data structures with a root node and child nodes. **Key Concepts:** - **Binary Tree**: Each node has at most 2 chil","url":"../06-tree-readme/index.html"},{"title":"🕸️ Graph - Complete Guide","track":"07_Graph","text":"# 🕸️ Graph - Complete Guide ## 📋 Overview Graphs represent relationships between objects using vertices (nodes) and edges (connections). **Types:** - **Directed vs Undirected**: ","url":"../07-graph-readme/index.html"},{"title":"⛰️ Heap & Priority Queue - Complete Guide","track":"08_Heap_PriorityQueue","text":"# ⛰️ Heap & Priority Queue - Complete Guide ## 📋 Overview A **Heap** is a complete binary tree where each node satisfies the heap property: - **Min Heap**: Parent ≤ Children - **M","url":"../08-heap-priorityqueue-readme/index.html"},{"title":"#️⃣ Hashing - Complete Guide","track":"09_Hashing","text":"# #️⃣ Hashing - Complete Guide ## 📋 Overview **Hash Table** (Hash Map/Set) provides O(1) average-case lookup, insertion, and deletion. **Key Concepts**: - **Hash Function**: Maps ","url":"../09-hashing-readme/index.html"},{"title":"🌲 Trie - Complete Guide","track":"10_Trie","text":"# 🌲 Trie - Complete Guide ## 📋 Overview A **Trie** (prefix tree) is a tree-like data structure for storing strings where each path from root to node represents a string prefix. *","url":"../10-trie-readme/index.html"},{"title":"💎 Dynamic Programming - Complete Guide","track":"11_Dynamic_Programming","text":"# 💎 Dynamic Programming - Complete Guide ## 📋 Overview **Dynamic Programming** solves problems by breaking them into overlapping subproblems and storing results to avoid recomput","url":"../11-dynamic-programming-readme/index.html"},{"title":"💰 Greedy Algorithms - Complete Guide","track":"12_Greedy","text":"# 💰 Greedy Algorithms - Complete Guide ## 📋 Overview **Greedy** algorithms make locally optimal choices at each step, hoping to find a global optimum. **Key Property**: **Greedy ","url":"../12-greedy-readme/index.html"},{"title":"🔍 Sorting & Searching - Complete Guide","track":"13_Sorting_Searching","text":"# 🔍 Sorting & Searching - Complete Guide ## 📋 Sorting Algorithms ### Quick Reference | Algorithm | Best | Average | Worst | Space | Stable | |-----------|------|---------|-------","url":"../13-sorting-searching-readme/index.html"},{"title":"🔢 Bit Manipulation - Complete Guide","track":"14_Bit_Manipulation","text":"# 🔢 Bit Manipulation - Complete Guide ## 📋 Basic Operations ```cpp // AND: Both bits must be 1 a & b; // 5 & 3 = 1 (101 & 011 = 001) // OR: At least one bit is 1 a | b; // 5 | 3 ","url":"../14-bit-manipulation-readme/index.html"},{"title":"📐 Math & Number Theory - Complete Guide","track":"15_Math_Number_Theory","text":"# 📐 Math & Number Theory - Complete Guide ## 📋 Common Operations ### GCD (Greatest Common Divisor) ```cpp #include <numeric> int gcd(int a, int b) { return std::gcd(a, b); } int ","url":"../15-math-number-theory-readme/index.html"},{"title":"GRAPH","track":"Overview","text":"Graph Pattern │ ├── Graph Traversal │ ├── BFS │ └── DFS │ ├── Connectivity Problems │ ├── Number of Islands │ ├── Connected Components │ └── Friend Circles │ ├── Cycle Detection │ ","url":"../graph/index.html"},{"title":"HASHING","track":"Overview","text":"Hashing Pattern │ ├── Frequency Counting │ ├── Two Sum │ ├── Group Anagrams │ └── Top K Frequent Elements │ ├── Prefix Sum + HashMap │ ├── Subarray Sum Equals K │ ├── Continuous Su","url":"../hashing/index.html"},{"title":"HEAP  PRIORITY QUEUE","track":"Overview","text":"Heap Pattern │ ├── K-Element Problems │ ├── Kth Largest Element │ ├── Top K Frequent Elements │ └── K Closest Points │ ├── Streaming Problems │ ├── Median From Data Stream │ └── Co","url":"../heap-priority-queue/index.html"},{"title":"QUEUE","track":"Overview","text":"Queue Pattern │ ├── Basic Queue Design │ ├── Implement Queue Using Stacks │ └── Design Circular Queue │ ├── BFS / Level Order Processing │ ├── Binary Tree Level Order │ ├── Rotting","url":"../queue/index.html"},{"title":"DSA Interview Preparation - Complete Revision Notes","track":"Overview","text":"# DSA Interview Preparation - Complete Revision Notes Welcome to the DSA Interview Questions repository. This guide is a pattern-first revision map for coding interviews: data stru","url":"../readme/index.html"},{"title":"Stack.md","track":"Overview","text":"Stack Pattern │ ├── Basic Stack Simulation │ ├── Valid Parentheses │ ├── Implement Stack Using Queue │ └── Min Stack │ ├── Expression Evaluation │ ├── Infix → Postfix / Prefix │ ├─","url":"../stack-md/index.html"},{"title":"TREE","track":"Overview","text":"Tree Pattern │ ├── Traversal Techniques │ ├── DFS Traversals │ │ ├── Preorder │ │ ├── Inorder │ │ └── Postorder │ │ │ └── BFS Traversal │ └── Level Order Variants │ ├── Tree Constr","url":"../tree/index.html"},{"title":"TRIE","track":"Overview","text":"Trie Pattern │ ├── Prefix Searching │ ├── Implement Trie │ ├── Search Suggestions │ └── Longest Common Prefix │ ├── Word Search │ ├── Word Search II │ └── Dictionary Search │ └── B","url":"../trie/index.html"},{"title":"⏱️ Complexity Cheatsheet","track":"_Resources","text":"# ⏱️ Complexity Cheatsheet Quick reference for time and space complexity of common operations. --- ## Arrays | Operation | Time | Space | |-----------|------|-------| | Access | O(","url":"../resources-complexity-cheatsheet/index.html"},{"title":"💡 Interview Tips & Strategies","track":"_Resources","text":"# 💡 Interview Tips & Strategies Proven strategies for acing technical coding interviews. --- ## Before the Interview ### 1. Preparation Strategy **Study Plan (8 weeks)**: - **Week","url":"../resources-interview-tips/index.html"},{"title":"🎯 Pattern Recognition Guide","track":"_Resources","text":"# 🎯 Pattern Recognition Guide How to identify which data structure or algorithm pattern to use. --- ## Problem Keywords → Pattern Mapping ### Array & String Keywords | Keywords | ","url":"../resources-pattern-recognition/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

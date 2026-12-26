@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="📊 Arrays &amp; Strings - Complete Guide" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>📊 Arrays &amp; Strings - Complete Guide — DSA Interview Notes</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">DSA Interview Notes</span>
+          <span class="brand-tagline">Patterns · Templates · Practice</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link active" href="../../tracks/01-arrays-strings/index.html" title="01_Arrays_Strings">T1</a></li><li><a class="nav-link" href="../../tracks/02-linked-lists/index.html" title="02_Linked_Lists">T2</a></li><li><a class="nav-link" href="../../tracks/03-stack/index.html" title="03_Stack">T3</a></li><li><a class="nav-link" href="../../tracks/04-queue/index.html" title="04_Queue">T4</a></li><li><a class="nav-link" href="../../tracks/05-recursion-backtracking/index.html" title="05_Recursion_Backtracking">T5</a></li><li><a class="nav-link" href="../../tracks/06-tree/index.html" title="06_Tree">T6</a></li><li><a class="nav-link" href="../../tracks/07-graph/index.html" title="07_Graph">T7</a></li><li><a class="nav-link" href="../../tracks/08-heap-priorityqueue/index.html" title="08_Heap_PriorityQueue">T8</a></li><li><a class="nav-link" href="../../tracks/09-hashing/index.html" title="09_Hashing">T9</a></li><li><a class="nav-link" href="../../tracks/10-trie/index.html" title="10_Trie">T10</a></li><li><a class="nav-link" href="../../tracks/11-dynamic-programming/index.html" title="11_Dynamic_Programming">T11</a></li><li><a class="nav-link" href="../../tracks/12-greedy/index.html" title="12_Greedy">T12</a></li><li><a class="nav-link" href="../../tracks/13-sorting-searching/index.html" title="13_Sorting_Searching">T13</a></li><li><a class="nav-link" href="../../tracks/14-bit-manipulation/index.html" title="14_Bit_Manipulation">T14</a></li><li><a class="nav-link" href="../../tracks/15-math-number-theory/index.html" title="15_Math_Number_Theory">T15</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T16</a></li><li><a class="nav-link" href="../../tracks/resources/index.html" title="_Resources">T17</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link active" href="../../tracks/01-arrays-strings/index.html">01_Arrays_Strings</a></li><li><a class="mobile-nav-link" href="../../tracks/02-linked-lists/index.html">02_Linked_Lists</a></li><li><a class="mobile-nav-link" href="../../tracks/03-stack/index.html">03_Stack</a></li><li><a class="mobile-nav-link" href="../../tracks/04-queue/index.html">04_Queue</a></li><li><a class="mobile-nav-link" href="../../tracks/05-recursion-backtracking/index.html">05_Recursion_Backtracking</a></li><li><a class="mobile-nav-link" href="../../tracks/06-tree/index.html">06_Tree</a></li><li><a class="mobile-nav-link" href="../../tracks/07-graph/index.html">07_Graph</a></li><li><a class="mobile-nav-link" href="../../tracks/08-heap-priorityqueue/index.html">08_Heap_PriorityQueue</a></li><li><a class="mobile-nav-link" href="../../tracks/09-hashing/index.html">09_Hashing</a></li><li><a class="mobile-nav-link" href="../../tracks/10-trie/index.html">10_Trie</a></li><li><a class="mobile-nav-link" href="../../tracks/11-dynamic-programming/index.html">11_Dynamic_Programming</a></li><li><a class="mobile-nav-link" href="../../tracks/12-greedy/index.html">12_Greedy</a></li><li><a class="mobile-nav-link" href="../../tracks/13-sorting-searching/index.html">13_Sorting_Searching</a></li><li><a class="mobile-nav-link" href="../../tracks/14-bit-manipulation/index.html">14_Bit_Manipulation</a></li><li><a class="mobile-nav-link" href="../../tracks/15-math-number-theory/index.html">15_Math_Number_Theory</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/resources/index.html">_Resources</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/01-arrays-strings/index.html">01_Arrays_Strings</a> / <span>📊 Arrays &amp; Strings - Complete Guide</span></p>
+        <article class="prose"><h1 id="arrays-strings-complete-guide">📊 Arrays &amp; Strings - Complete Guide</h1>
+<h2 id="table-of-contents">📋 Table of Contents</h2>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#key-concepts">Key Concepts</a></li>
+<li><a href="#common-patterns">Common Patterns</a></li>
+<li><a href="#files-in-this-topic">Files in This Topic</a></li>
+</ul>
+<hr />
+<h2 id="overview">Overview</h2>
+<p><strong>Arrays</strong> and <strong>Strings</strong> are the most fundamental data structures. They form the basis of many algorithmic problems and patterns.</p>
+<h3 id="arrays">Arrays</h3>
+<ul>
+<li>Contiguous memory allocation</li>
+<li>Fixed size (in most languages)</li>
+<li>O(1) random access</li>
+<li>Foundation for other data structures</li>
+</ul>
+<h3 id="strings">Strings</h3>
+<ul>
+<li>Sequence of characters</li>
+<li>Immutable in many languages (Python, Java)</li>
+<li>Special array with character operations</li>
+</ul>
+<hr />
+<h2 id="key-concepts">Key Concepts</h2>
+<h3 id="time-complexity">Time Complexity</h3>
+<div class="table-wrap"><table><thead><tr><th>Operation</th><th>Array</th><th>Dynamic Array</th></tr></thead><tbody>
+<tr><td>Access</td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>Search</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><td>Insert (end)</td><td>-</td><td>O(1) amortized</td></tr>
+<tr><td>Insert (middle)</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><td>Delete</td><td>O(n)</td><td>O(n)</td></tr>
+</tbody></table></div>
+<h3 id="space-complexity">Space Complexity</h3>
+<ul>
+<li><strong>O(n)</strong> for array of size n</li>
+<li>String operations may require O(n) extra space if immutable</li>
+</ul>
+<hr />
+<h2 id="common-patterns">Common Patterns</h2>
+<h3 id="1-two-pointers">1. <strong>Two Pointers</strong></h3>
+<ul>
+<li>One pointer from start, one from end</li>
+<li>Used for: Palindrome, pair sum, container with most water</li>
+<li>Time: O(n), Space: O(1)</li>
+</ul>
+<h3 id="2-sliding-window">2. <strong>Sliding Window</strong></h3>
+<ul>
+<li>Maintain a window of elements</li>
+<li>Used for: Subarray sum, longest substring, max consecutive</li>
+<li>Time: O(n), Space: O(1) or O(k)</li>
+</ul>
+<h3 id="3-prefix-sum">3. <strong>Prefix Sum</strong></h3>
+<ul>
+<li>Precompute cumulative sums</li>
+<li>Used for: Range sum queries, subarray sum</li>
+<li>Time: O(n) preprocessing, O(1) query</li>
+</ul>
+<h3 id="4-kadane-s-algorithm">4. <strong>Kadane's Algorithm</strong></h3>
+<ul>
+<li>Maximum subarray sum</li>
+<li>Dynamic programming approach</li>
+<li>Time: O(n), Space: O(1)</li>
+</ul>
+<h3 id="5-fast-slow-pointers">5. <strong>Fast &amp; Slow Pointers</strong></h3>
+<ul>
+<li>Like linked lists but on arrays</li>
+<li>Used for: Cycle detection, duplicates</li>
+<li>Time: O(n), Space: O(1)</li>
+</ul>
+<h3 id="6-matrix-traversal">6. <strong>Matrix Traversal</strong></h3>
+<ul>
+<li>Row-wise, column-wise, diagonal, spiral</li>
+<li>Used for: 2D array problems</li>
+<li>Various patterns</li>
+</ul>
+<h3 id="7-string-manipulation">7. <strong>String Manipulation</strong></h3>
+<ul>
+<li>Reverse, palindrome, anagram, pattern matching</li>
+<li>Character frequency counting</li>
+<li>Substring problems</li>
+</ul>
+<hr />
+<h2 id="files-in-this-topic">Files in This Topic</h2>
+<ol>
+<li><strong><a href="./Patterns.md">Patterns.md</a></strong> - Detailed pattern explanations with examples</li>
+<li><strong><a href="./Code_Templates.md">Code_Templates.md</a></strong> - Copy-paste ready templates</li>
+<li><strong><a href="./Practice_Problems.md">Practice_Problems.md</a></strong> - Curated problem list</li>
+<li><strong><a href="./Interview_FAQs.md">Interview_FAQs.md</a></strong> - Common interview questions</li>
+</ol>
+<hr />
+<h2 id="quick-reference">Quick Reference</h2>
+<h3 id="common-array-operations">Common Array Operations</h3>
+<pre><code>// Initialize
+std::vector&lt;int&gt; arr(n, 0);  // Array of size n with zeros
+
+// Two pointers
+int left = 0, right = arr.size() - 1;
+
+// Sliding window
+int window_sum = 0;
+for (int i = 0; i &lt; k; i++) window_sum += arr[i];
+for (int i = k; i &lt; arr.size(); i++) {
+    window_sum += arr[i] - arr[i - k];
+}
+
+// Prefix sum
+std::vector&lt;int&gt; prefix(n + 1, 0);
+for (int i = 0; i &lt; n; i++) {
+    prefix[i + 1] = prefix[i] + arr[i];
+}</code></pre>
+<h3 id="common-string-operations">Common String Operations</h3>
+<pre><code>// Reverse
+std::reverse(s.begin(), s.end());
+
+// Palindrome check
+bool is_palindrome = std::equal(s.begin(), s.begin() + s.size() / 2, s.rbegin());
+
+// Character frequency
+std::unordered_map&lt;char, int&gt; freq;
+for (char c : s) freq[c]++;
+
+// Anagram check
+std::string s1_sorted = s1, s2_sorted = s2;
+std::sort(s1_sorted.begin(), s1_sorted.end());
+std::sort(s2_sorted.begin(), s2_sorted.end());
+bool is_anagram = (s1_sorted == s2_sorted);</code></pre>
+<hr />
+<h2 id="interview-tips">Interview Tips</h2>
+<ol>
+<li><strong>Clarify constraints</strong>: Array size, value range, duplicates allowed?</li>
+<li><strong>Consider edge cases</strong>: Empty array, single element, all same elements</li>
+<li><strong>Optimize space</strong>: Can you do it in-place?</li>
+<li><strong>Two pointers first</strong>: Many problems can be solved with two pointers</li>
+<li><strong>Hash map for O(1) lookup</strong>: Trade space for time</li>
+</ol>
+<hr />
+<p><a href="../README.md">← Back to Main README</a> | <a href="./Patterns.md">Next: Patterns →</a></p></article>
+        <div class="pager">
+          <a href="../01-arrays-strings-patterns/index.html">← 📊 Arrays &amp; Strings Patterns - Detailed Guide</a>
+          <a href="../02-linked-lists-code-templates/index.html">🔗 Linked List - Code Templates →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>DSA Interview Notes is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"📊 Arrays & Strings Patterns - Detailed Guide","track":"01_Arrays_Strings","text":"# 📊 Arrays & Strings Patterns - Detailed Guide Based on the most common interview patterns. --- ## Pattern 1: Two Pointers ### 1.1 Opposite Direction (Left-Right) **Concept**: One","url":"../01-arrays-strings-patterns/index.html"},{"title":"📊 Arrays & Strings - Complete Guide","track":"01_Arrays_Strings","text":"# 📊 Arrays & Strings - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [Common Patterns](#common-patterns) - [Files in This Topic]","url":"./index.html"},{"title":"🔗 Linked List - Code Templates","track":"02_Linked_Lists","text":"# 🔗 Linked List - Code Templates Quick-reference code snippets for common linked list operations. Copy and modify as needed! --- ## Basic Node Definition ### C++ Implementation ``","url":"../02-linked-lists-code-templates/index.html"},{"title":"🔗 Linked Lists - Interview FAQs","track":"02_Linked_Lists","text":"# 🔗 Linked Lists - Interview FAQs Common interview questions and best answers about linked lists. --- ## Conceptual Questions ### Q1: What is a linked list? How does it differ fro","url":"../02-linked-lists-interview-faqs/index.html"},{"title":"🔗 Linked List Patterns - Detailed Guide","track":"02_Linked_Lists","text":"# 🔗 Linked List Patterns - Detailed Guide ## Pattern Categories ### 1. Core Manipulation ### 2. Reversal Patterns ### 3. Two-Pointer Strategies ### 4. Merge & Partition ### 5. Sor","url":"../02-linked-lists-patterns/index.html"},{"title":"🔗 Linked Lists - Practice Problems","track":"02_Linked_Lists","text":"# 🔗 Linked Lists - Practice Problems Problems organized by pattern and difficulty level. --- ## Pattern 1: Core Manipulation ### Traversal & Cleanup | # | Problem | Difficulty | L","url":"../02-linked-lists-practice-problems/index.html"},{"title":"🔗 Linked Lists - Complete Guide","track":"02_Linked_Lists","text":"# 🔗 Linked Lists - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [When to Use](#when-to-use) - [Common Patterns](#common-pattern","url":"../02-linked-lists-readme/index.html"},{"title":"🥞 Stack - Complete Guide","track":"03_Stack","text":"# 🥞 Stack - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [Common Patterns](#common-patterns) - [Files in This Topic](#files-in-","url":"../03-stack-readme/index.html"},{"title":"🎯 Queue - Complete Guide","track":"04_Queue","text":"# 🎯 Queue - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [Common Patterns](#common-patterns) - [Files in This Topic](#files-in-","url":"../04-queue-readme/index.html"},{"title":"🔄 Recursion & Backtracking - Complete Guide","track":"05_Recursion_Backtracking","text":"# 🔄 Recursion & Backtracking - Complete Guide ## 📋 Overview **Recursion**: A function that calls itself to solve smaller instances of the same problem. **Backtracking**: Systemat","url":"../05-recursion-backtracking-readme/index.html"},{"title":"🌳 Tree - Complete Guide","track":"06_Tree","text":"# 🌳 Tree - Complete Guide ## 📋 Overview Trees are hierarchical data structures with a root node and child nodes. **Key Concepts:** - **Binary Tree**: Each node has at most 2 chil","url":"../06-tree-readme/index.html"},{"title":"🕸️ Graph - Complete Guide","track":"07_Graph","text":"# 🕸️ Graph - Complete Guide ## 📋 Overview Graphs represent relationships between objects using vertices (nodes) and edges (connections). **Types:** - **Directed vs Undirected**: ","url":"../07-graph-readme/index.html"},{"title":"⛰️ Heap & Priority Queue - Complete Guide","track":"08_Heap_PriorityQueue","text":"# ⛰️ Heap & Priority Queue - Complete Guide ## 📋 Overview A **Heap** is a complete binary tree where each node satisfies the heap property: - **Min Heap**: Parent ≤ Children - **M","url":"../08-heap-priorityqueue-readme/index.html"},{"title":"#️⃣ Hashing - Complete Guide","track":"09_Hashing","text":"# #️⃣ Hashing - Complete Guide ## 📋 Overview **Hash Table** (Hash Map/Set) provides O(1) average-case lookup, insertion, and deletion. **Key Concepts**: - **Hash Function**: Maps ","url":"../09-hashing-readme/index.html"},{"title":"🌲 Trie - Complete Guide","track":"10_Trie","text":"# 🌲 Trie - Complete Guide ## 📋 Overview A **Trie** (prefix tree) is a tree-like data structure for storing strings where each path from root to node represents a string prefix. *","url":"../10-trie-readme/index.html"},{"title":"💎 Dynamic Programming - Complete Guide","track":"11_Dynamic_Programming","text":"# 💎 Dynamic Programming - Complete Guide ## 📋 Overview **Dynamic Programming** solves problems by breaking them into overlapping subproblems and storing results to avoid recomput","url":"../11-dynamic-programming-readme/index.html"},{"title":"💰 Greedy Algorithms - Complete Guide","track":"12_Greedy","text":"# 💰 Greedy Algorithms - Complete Guide ## 📋 Overview **Greedy** algorithms make locally optimal choices at each step, hoping to find a global optimum. **Key Property**: **Greedy ","url":"../12-greedy-readme/index.html"},{"title":"🔍 Sorting & Searching - Complete Guide","track":"13_Sorting_Searching","text":"# 🔍 Sorting & Searching - Complete Guide ## 📋 Sorting Algorithms ### Quick Reference | Algorithm | Best | Average | Worst | Space | Stable | |-----------|------|---------|-------","url":"../13-sorting-searching-readme/index.html"},{"title":"🔢 Bit Manipulation - Complete Guide","track":"14_Bit_Manipulation","text":"# 🔢 Bit Manipulation - Complete Guide ## 📋 Basic Operations ```cpp // AND: Both bits must be 1 a & b; // 5 & 3 = 1 (101 & 011 = 001) // OR: At least one bit is 1 a | b; // 5 | 3 ","url":"../14-bit-manipulation-readme/index.html"},{"title":"📐 Math & Number Theory - Complete Guide","track":"15_Math_Number_Theory","text":"# 📐 Math & Number Theory - Complete Guide ## 📋 Common Operations ### GCD (Greatest Common Divisor) ```cpp #include <numeric> int gcd(int a, int b) { return std::gcd(a, b); } int ","url":"../15-math-number-theory-readme/index.html"},{"title":"GRAPH","track":"Overview","text":"Graph Pattern │ ├── Graph Traversal │ ├── BFS │ └── DFS │ ├── Connectivity Problems │ ├── Number of Islands │ ├── Connected Components │ └── Friend Circles │ ├── Cycle Detection │ ","url":"../graph/index.html"},{"title":"HASHING","track":"Overview","text":"Hashing Pattern │ ├── Frequency Counting │ ├── Two Sum │ ├── Group Anagrams │ └── Top K Frequent Elements │ ├── Prefix Sum + HashMap │ ├── Subarray Sum Equals K │ ├── Continuous Su","url":"../hashing/index.html"},{"title":"HEAP  PRIORITY QUEUE","track":"Overview","text":"Heap Pattern │ ├── K-Element Problems │ ├── Kth Largest Element │ ├── Top K Frequent Elements │ └── K Closest Points │ ├── Streaming Problems │ ├── Median From Data Stream │ └── Co","url":"../heap-priority-queue/index.html"},{"title":"QUEUE","track":"Overview","text":"Queue Pattern │ ├── Basic Queue Design │ ├── Implement Queue Using Stacks │ └── Design Circular Queue │ ├── BFS / Level Order Processing │ ├── Binary Tree Level Order │ ├── Rotting","url":"../queue/index.html"},{"title":"DSA Interview Preparation - Complete Revision Notes","track":"Overview","text":"# DSA Interview Preparation - Complete Revision Notes Welcome to the DSA Interview Questions repository. This guide is a pattern-first revision map for coding interviews: data stru","url":"../readme/index.html"},{"title":"Stack.md","track":"Overview","text":"Stack Pattern │ ├── Basic Stack Simulation │ ├── Valid Parentheses │ ├── Implement Stack Using Queue │ └── Min Stack │ ├── Expression Evaluation │ ├── Infix → Postfix / Prefix │ ├─","url":"../stack-md/index.html"},{"title":"TREE","track":"Overview","text":"Tree Pattern │ ├── Traversal Techniques │ ├── DFS Traversals │ │ ├── Preorder │ │ ├── Inorder │ │ └── Postorder │ │ │ └── BFS Traversal │ └── Level Order Variants │ ├── Tree Constr","url":"../tree/index.html"},{"title":"TRIE","track":"Overview","text":"Trie Pattern │ ├── Prefix Searching │ ├── Implement Trie │ ├── Search Suggestions │ └── Longest Common Prefix │ ├── Word Search │ ├── Word Search II │ └── Dictionary Search │ └── B","url":"../trie/index.html"},{"title":"⏱️ Complexity Cheatsheet","track":"_Resources","text":"# ⏱️ Complexity Cheatsheet Quick reference for time and space complexity of common operations. --- ## Arrays | Operation | Time | Space | |-----------|------|-------| | Access | O(","url":"../resources-complexity-cheatsheet/index.html"},{"title":"💡 Interview Tips & Strategies","track":"_Resources","text":"# 💡 Interview Tips & Strategies Proven strategies for acing technical coding interviews. --- ## Before the Interview ### 1. Preparation Strategy **Study Plan (8 weeks)**: - **Week","url":"../resources-interview-tips/index.html"},{"title":"🎯 Pattern Recognition Guide","track":"_Resources","text":"# 🎯 Pattern Recognition Guide How to identify which data structure or algorithm pattern to use. --- ## Problem Keywords → Pattern Mapping ### Array & String Keywords | Keywords | ","url":"../resources-pattern-recognition/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

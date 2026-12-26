@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="🕸️ Graph - Complete Guide" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>🕸️ Graph - Complete Guide — DSA Interview Notes</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">DSA Interview Notes</span>
+          <span class="brand-tagline">Patterns · Templates · Practice</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/01-arrays-strings/index.html" title="01_Arrays_Strings">T1</a></li><li><a class="nav-link" href="../../tracks/02-linked-lists/index.html" title="02_Linked_Lists">T2</a></li><li><a class="nav-link" href="../../tracks/03-stack/index.html" title="03_Stack">T3</a></li><li><a class="nav-link" href="../../tracks/04-queue/index.html" title="04_Queue">T4</a></li><li><a class="nav-link" href="../../tracks/05-recursion-backtracking/index.html" title="05_Recursion_Backtracking">T5</a></li><li><a class="nav-link" href="../../tracks/06-tree/index.html" title="06_Tree">T6</a></li><li><a class="nav-link active" href="../../tracks/07-graph/index.html" title="07_Graph">T7</a></li><li><a class="nav-link" href="../../tracks/08-heap-priorityqueue/index.html" title="08_Heap_PriorityQueue">T8</a></li><li><a class="nav-link" href="../../tracks/09-hashing/index.html" title="09_Hashing">T9</a></li><li><a class="nav-link" href="../../tracks/10-trie/index.html" title="10_Trie">T10</a></li><li><a class="nav-link" href="../../tracks/11-dynamic-programming/index.html" title="11_Dynamic_Programming">T11</a></li><li><a class="nav-link" href="../../tracks/12-greedy/index.html" title="12_Greedy">T12</a></li><li><a class="nav-link" href="../../tracks/13-sorting-searching/index.html" title="13_Sorting_Searching">T13</a></li><li><a class="nav-link" href="../../tracks/14-bit-manipulation/index.html" title="14_Bit_Manipulation">T14</a></li><li><a class="nav-link" href="../../tracks/15-math-number-theory/index.html" title="15_Math_Number_Theory">T15</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T16</a></li><li><a class="nav-link" href="../../tracks/resources/index.html" title="_Resources">T17</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/01-arrays-strings/index.html">01_Arrays_Strings</a></li><li><a class="mobile-nav-link" href="../../tracks/02-linked-lists/index.html">02_Linked_Lists</a></li><li><a class="mobile-nav-link" href="../../tracks/03-stack/index.html">03_Stack</a></li><li><a class="mobile-nav-link" href="../../tracks/04-queue/index.html">04_Queue</a></li><li><a class="mobile-nav-link" href="../../tracks/05-recursion-backtracking/index.html">05_Recursion_Backtracking</a></li><li><a class="mobile-nav-link" href="../../tracks/06-tree/index.html">06_Tree</a></li><li><a class="mobile-nav-link active" href="../../tracks/07-graph/index.html">07_Graph</a></li><li><a class="mobile-nav-link" href="../../tracks/08-heap-priorityqueue/index.html">08_Heap_PriorityQueue</a></li><li><a class="mobile-nav-link" href="../../tracks/09-hashing/index.html">09_Hashing</a></li><li><a class="mobile-nav-link" href="../../tracks/10-trie/index.html">10_Trie</a></li><li><a class="mobile-nav-link" href="../../tracks/11-dynamic-programming/index.html">11_Dynamic_Programming</a></li><li><a class="mobile-nav-link" href="../../tracks/12-greedy/index.html">12_Greedy</a></li><li><a class="mobile-nav-link" href="../../tracks/13-sorting-searching/index.html">13_Sorting_Searching</a></li><li><a class="mobile-nav-link" href="../../tracks/14-bit-manipulation/index.html">14_Bit_Manipulation</a></li><li><a class="mobile-nav-link" href="../../tracks/15-math-number-theory/index.html">15_Math_Number_Theory</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/resources/index.html">_Resources</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/07-graph/index.html">07_Graph</a> / <span>🕸️ Graph - Complete Guide</span></p>
+        <article class="prose"><h1 id="graph-complete-guide">🕸️ Graph - Complete Guide</h1>
+<h2 id="overview">📋 Overview</h2>
+<p>Graphs represent relationships between objects using vertices (nodes) and edges (connections).</p>
+<p><strong>Types:</strong></p>
+<ul>
+<li><strong>Directed vs Undirected</strong>: Edges have/don't have direction</li>
+<li><strong>Weighted vs Unweighted</strong>: Edges have/don't have weights</li>
+<li><strong>Cyclic vs Acyclic</strong>: Contains/doesn't contain cycles</li>
+</ul>
+<p><strong>Representation:</strong></p>
+<pre><code>// Adjacency List (most common)
+std::unordered_map&lt;int, std::vector&lt;int&gt;&gt; graph = {
+    {0, {1, 2}},
+    {1, {0, 3}},
+    {2, {0, 3}},
+    {3, {1, 2}}
+};
+
+// Adjacency Matrix
+std::vector&lt;std::vector&lt;int&gt;&gt; matrix = {
+    {0, 1, 1, 0},
+    {1, 0, 0, 1},
+    {1, 0, 0, 1},
+    {0, 1, 1, 0}
+};</code></pre>
+<hr />
+<h2 id="core-patterns">Core Patterns</h2>
+<h3 id="1-dfs-depth-first-search">1. <strong>DFS (Depth-First Search)</strong></h3>
+<p><strong>Recursive</strong>:</p>
+<pre><code>void dfs(std::unordered_map&lt;int, std::vector&lt;int&gt;&gt;&amp; graph, int node, 
+         std::unordered_set&lt;int&gt;&amp; visited) {
+    if (visited.count(node)) return;
+    
+    visited.insert(node);
+    std::cout &lt;&lt; node &lt;&lt; std::endl;
+    
+    for (int neighbor : graph[node]) {
+        dfs(graph, neighbor, visited);
+    }
+}</code></pre>
+<p><strong>Iterative</strong>:</p>
+<pre><code>void dfs_iterative(std::unordered_map&lt;int, std::vector&lt;int&gt;&gt;&amp; graph, int start) {
+    std::unordered_set&lt;int&gt; visited;
+    std::stack&lt;int&gt; s;
+    s.push(start);
+    
+    while (!s.empty()) {
+        int node = s.top();
+        s.pop();
+        
+        if (!visited.count(node)) {
+            visited.insert(node);
+            std::cout &lt;&lt; node &lt;&lt; std::endl;
+            
+            for (int neighbor : graph[node]) {
+                if (!visited.count(neighbor)) {
+                    s.push(neighbor);
+                }
+            }
+        }
+    }
+}</code></pre>
+<p><strong>Time</strong>: O(V + E) | <strong>Space</strong>: O(V)</p>
+<hr />
+<h3 id="2-bfs-breadth-first-search">2. <strong>BFS (Breadth-First Search)</strong></h3>
+<pre><code>#include &lt;queue&gt;
+#include &lt;unordered_set&gt;
+
+void bfs(std::unordered_map&lt;int, std::vector&lt;int&gt;&gt;&amp; graph, int start) {
+    std::unordered_set&lt;int&gt; visited = {start};
+    std::queue&lt;int&gt; q;
+    q.push(start);
+    
+    while (!q.empty()) {
+        int node = q.front();
+        q.pop();
+        std::cout &lt;&lt; node &lt;&lt; std::endl;
+        
+        for (int neighbor : graph[node]) {
+            if (!visited.count(neighbor)) {
+                visited.insert(neighbor);
+                q.push(neighbor);
+            }
+        }
+    }
+}</code></pre>
+<p><strong>Time</strong>: O(V + E) | <strong>Space</strong>: O(V)</p>
+<p><strong>Use BFS for</strong>:</p>
+<ul>
+<li>Shortest path (unweighted)</li>
+<li>Level order traversal</li>
+<li>Connected components</li>
+</ul>
+<hr />
+<h3 id="3-cycle-detection">3. <strong>Cycle Detection</strong></h3>
+<p><strong>Undirected Graph</strong>:</p>
+<pre><code>bool dfs(int node, int parent, std::unordered_map&lt;int, std::vector&lt;int&gt;&gt;&amp; graph, 
+         std::unordered_set&lt;int&gt;&amp; visited) {
+    visited.insert(node);
+    
+    for (int neighbor : graph[node]) {
+        if (!visited.count(neighbor)) {
+            if (dfs(neighbor, node, graph, visited)) return true;
+        } else if (neighbor != parent) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool hasCycleUndirected(std::unordered_map&lt;int, std::vector&lt;int&gt;&gt;&amp; graph) {
+    std::unordered_set&lt;int&gt; visited;
+    for (auto const&amp; [node, _] : graph) {
+        if (!visited.count(node)) {
+            if (dfs(node, -1, graph, visited)) return true;
+        }
+    }
+    return false;
+}</code></pre>
+<p><strong>Directed Graph</strong> (using colors):</p>
+<pre><code>enum Color { WHITE, GRAY, BLACK };
+
+bool dfs(int node, std::unordered_map&lt;int, std::vector&lt;int&gt;&gt;&amp; graph, 
+         std::unordered_map&lt;int, Color&gt;&amp; color) {
+    color[node] = GRAY;
+    for (int neighbor : graph[node]) {
+        if (color[neighbor] == GRAY) return true;
+        if (color[neighbor] == WHITE &amp;&amp; dfs(neighbor, graph, color)) return true;
+    }
+    color[node] = BLACK;
+    return false;
+}
+
+bool hasCycleDirected(std::unordered_map&lt;int, std::vector&lt;int&gt;&gt;&amp; graph) {
+    std::unordered_map&lt;int, Color&gt; color;
+    for (auto const&amp; [node, _] : graph) color[node] = WHITE;
+    
+    for (auto const&amp; [node, _] : graph) {
+        if (color[node] == WHITE) {
+            if (dfs(node, graph, color)) return true;
+        }
+    }
+    return false;
+}</code></pre>
+<hr />
+<h3 id="4-topological-sort">4. <strong>Topological Sort</strong></h3>
+<p><strong>DFS-based (Kahn's Algorithm)</strong>:</p>
+<pre><code>#include &lt;queue&gt;
+#include &lt;vector&gt;
+
+std::vector&lt;int&gt; topologicalSort(std::unordered_map&lt;int, std::vector&lt;int&gt;&gt;&amp; graph, int n) {
+    std::vector&lt;int&gt; indegree(n, 0);
+    for (auto const&amp; [node, neighbors] : graph) {
+        for (int neighbor : neighbors) {
+            indegree[neighbor]++;
+        }
+    }
+    
+    std::queue&lt;int&gt; q;
+    for (int i = 0; i &lt; n; i++) if (indegree[i] == 0) q.push(i);
+    
+    std::vector&lt;int&gt; result;
+    while (!q.empty()) {
+        int node = q.front(); q.pop();
+        result.push_back(node);
+        for (int neighbor : graph[node]) {
+            indegree[neighbor]--;
+            if (indegree[neighbor] == 0) q.push(neighbor);
+        }
+    }
+    return result.size() == n ? result : std::vector&lt;int&gt;();
+}</code></pre>
+<p><strong>Problems</strong>: Course Schedule, Course Schedule II, Alien Dictionary</p>
+<hr />
+<h3 id="5-shortest-path-dijkstra-s-algorithm">5. <strong>Shortest Path - Dijkstra's Algorithm</strong></h3>
+<pre><code>#include &lt;queue&gt;
+#include &lt;vector&gt;
+#include &lt;climits&gt;
+#include &lt;unordered_map&gt;
+
+std::unordered_map&lt;int, int&gt; dijkstra(std::unordered_map&lt;int, std::vector&lt;std::pair&lt;int, int&gt;&gt;&gt;&amp; graph, int start) {
+    std::unordered_map&lt;int, int&gt; distances;
+    for (auto const&amp; [node, _] : graph) distances[node] = INT_MAX;
+    distances[start] = 0;
+    
+    using pii = std::pair&lt;int, int&gt;;
+    std::priority_queue&lt;pii, std::vector&lt;pii&gt;, std::greater&lt;pii&gt;&gt; pq;
+    pq.push({0, start});
+    
+    while (!pq.empty()) {
+        auto [curr_dist, node] = pq.top(); pq.pop();
+        
+        if (curr_dist &gt; distances[node]) continue;
+        
+        for (auto [neighbor, weight] : graph[node]) {
+            int distance = curr_dist + weight;
+            if (distance &lt; distances[neighbor]) {
+                distances[neighbor] = distance;
+                pq.push({distance, neighbor});
+            }
+        }
+    }
+    return distances;
+}</code></pre>
+<p><strong>Time</strong>: O((V + E) log V) with min heap</p>
+<p><strong>Note</strong>: Works only for <strong>non-negative weights</strong></p>
+<hr />
+<h3 id="6-shortest-path-bellman-ford">6. <strong>Shortest Path - Bellman-Ford</strong></h3>
+<pre><code>std::vector&lt;int&gt; bellmanFord(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; edges, int V, int start) {
+    std::vector&lt;int&gt; distances(V, INT_MAX);
+    distances[start] = 0;
+    
+    for (int i = 0; i &lt; V - 1; i++) {
+        for (auto&amp; edge : edges) {
+            int u = edge[0], v = edge[1], w = edge[2];
+            if (distances[u] != INT_MAX &amp;&amp; distances[u] + w &lt; distances[v]) {
+                distances[v] = distances[u] + w;
+            }
+        }
+    }
+    
+    for (auto&amp; edge : edges) {
+        int u = edge[0], v = edge[1], w = edge[2];
+        if (distances[u] != INT_MAX &amp;&amp; distances[u] + w &lt; distances[v]) {
+            return {}; // Negative cycle
+        }
+    }
+    return distances;
+}</code></pre>
+<p><strong>Time</strong>: O(VE)</p>
+<p><strong>Advantage</strong>: Works with <strong>negative weights</strong>, detects negative cycles</p>
+<hr />
+<h3 id="7-union-find-disjoint-set-union">7. <strong>Union Find (Disjoint Set Union)</strong></h3>
+<pre><code>class UnionFind {
+    std::vector&lt;int&gt; parent, rank;
+public:
+    UnionFind(int n) {
+        parent.resize(n);
+        for (int i = 0; i &lt; n; i++) parent[i] = i;
+        rank.resize(n, 0);
+    }
+    
+    int find(int x) {
+        if (parent[x] != x) parent[x] = find(parent[x]);
+        return parent[x];
+    }
+    
+    bool unite(int x, int y) {
+        int rootX = find(x);
+        int rootY = find(y);
+        if (rootX == rootY) return false;
+        
+        if (rank[rootX] &lt; rank[rootY]) parent[rootX] = rootY;
+        else if (rank[rootX] &gt; rank[rootY]) parent[rootY] = rootX;
+        else {
+            parent[rootY] = rootX;
+            rank[rootX]++;
+        }
+        return true;
+    }
+};</code></pre>
+<p><strong>Time</strong>: O(α(n)) ≈ O(1) amortized</p>
+<p><strong>Use cases</strong>: Connected components, cycle detection, MST</p>
+<hr />
+<h3 id="8-minimum-spanning-tree-kruskal-s">8. <strong>Minimum Spanning Tree - Kruskal's</strong></h3>
+<pre><code>std::pair&lt;std::vector&lt;std::vector&lt;int&gt;&gt;, int&gt; kruskal(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; edges, int n) {
+    std::sort(edges.begin(), edges.end(), [](const std::vector&lt;int&gt;&amp; a, const std::vector&lt;int&gt;&amp; b) {
+        return a[2] &lt; b[2];
+    });
+    
+    UnionFind uf(n);
+    std::vector&lt;std::vector&lt;int&gt;&gt; mst;
+    int totalWeight = 0;
+    
+    for (auto&amp; edge : edges) {
+        if (uf.unite(edge[0], edge[1])) {
+            mst.push_back(edge);
+            totalWeight += edge[2];
+        }
+    }
+    return {mst, totalWeight};
+}</code></pre>
+<p><strong>Time</strong>: O(E log E)</p>
+<hr />
+<h3 id="9-minimum-spanning-tree-prim-s">9. <strong>Minimum Spanning Tree - Prim's</strong></h3>
+<pre><code>#include &lt;queue&gt;
+#include &lt;vector&gt;
+#include &lt;tuple&gt;
+#include &lt;unordered_set&gt;
+
+std::vector&lt;std::tuple&lt;int, int, int&gt;&gt; prim(std::unordered_map&lt;int, std::vector&lt;std::pair&lt;int, int&gt;&gt;&gt;&amp; graph, int start) {
+    std::vector&lt;std::tuple&lt;int, int, int&gt;&gt; mst;
+    std::unordered_set&lt;int&gt; visited = {start};
+    
+    using Edge = std::tuple&lt;int, int, int&gt;; // {weight, from, to}
+    std::priority_queue&lt;Edge, std::vector&lt;Edge&gt;, std::greater&lt;Edge&gt;&gt; pq;
+    
+    for (auto&amp; [neighbor, weight] : graph[start]) {
+        pq.push({weight, start, neighbor});
+    }
+    
+    while (!pq.empty()) {
+        auto [weight, from, to] = pq.top(); pq.pop();
+        if (visited.count(to)) continue;
+        
+        visited.insert(to);
+        mst.push_back({from, to, weight});
+        for (auto&amp; [neighbor, w] : graph[to]) {
+            if (!visited.count(neighbor)) pq.push({w, to, neighbor});
+        }
+    }
+    return mst;
+}</code></pre>
+<p><strong>Time</strong>: O(E log V)</p>
+<hr />
+<h3 id="10-number-of-islands-grid-dfs-bfs">10. <strong>Number of Islands (Grid DFS/BFS)</strong></h3>
+<pre><code>void dfs(int r, int c, int rows, int cols, std::vector&lt;std::vector&lt;char&gt;&gt;&amp; grid) {
+    if (r &lt; 0 || r &gt;= rows || c &lt; 0 || c &gt;= cols || grid[r][c] == '0') return;
+    
+    grid[r][c] = '0'; // Mark as visited in-place
+    dfs(r + 1, c, rows, cols, grid);
+    dfs(r - 1, c, rows, cols, grid);
+    dfs(r, c + 1, rows, cols, grid);
+    dfs(r, c - 1, rows, cols, grid);
+}
+
+int numIslands(std::vector&lt;std::vector&lt;char&gt;&gt;&amp; grid) {
+    if (grid.empty()) return 0;
+    int rows = grid.size(), cols = grid[0].size();
+    int count = 0;
+    for (int r = 0; r &lt; rows; r++) {
+        for (int c = 0; c &lt; cols; c++) {
+            if (grid[r][c] == '1') {
+                count++;
+                dfs(r, c, rows, cols, grid);
+            }
+        }
+    }
+    return count;
+}</code></pre>
+<hr />
+<h2 id="problem-categories">Problem Categories</h2>
+<div class="table-wrap"><table><thead><tr><th>Pattern</th><th>Key Problems</th></tr></thead><tbody>
+<tr><td><strong>DFS/BFS</strong></td><td>LC 200, 133, 207, 210</td></tr>
+<tr><td><strong>Cycle Detection</strong></td><td>LC 207, 684</td></tr>
+<tr><td><strong>Topological Sort</strong></td><td>LC 210, 269</td></tr>
+<tr><td><strong>Shortest Path</strong></td><td>LC 743, 787, 1334</td></tr>
+<tr><td><strong>Union Find</strong></td><td>LC 684, 547, 721</td></tr>
+<tr><td><strong>MST</strong></td><td>LC 1135, 1584</td></tr>
+<tr><td><strong>Grid Problems</strong></td><td>LC 200, 695, 994</td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="key-takeaways">Key Takeaways</h2>
+<ol>
+<li><strong>Use DFS for</strong>: Pathfinding, cycle detection, topological sort</li>
+<li><strong>Use BFS for</strong>: Shortest path (unweighted), level order</li>
+<li><strong>Use Dijkstra for</strong>: Shortest path with non-negative weights</li>
+<li><strong>Use Bellman-Ford for</strong>: Negative weights, negative cycle detection</li>
+<li><strong>Use Union Find for</strong>: Dynamic connectivity, MST</li>
+<li><strong>Grid = Graph</strong>: Treat grid problems as graph problems</li>
+</ol>
+<hr />
+<p><a href="../README.md">← Back to Main README</a></p></article>
+        <div class="pager">
+          <a href="../06-tree-readme/index.html">← 🌳 Tree - Complete Guide</a>
+          <a href="../08-heap-priorityqueue-readme/index.html">⛰️ Heap &amp; Priority Queue - Complete Guide →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>DSA Interview Notes is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"📊 Arrays & Strings Patterns - Detailed Guide","track":"01_Arrays_Strings","text":"# 📊 Arrays & Strings Patterns - Detailed Guide Based on the most common interview patterns. --- ## Pattern 1: Two Pointers ### 1.1 Opposite Direction (Left-Right) **Concept**: One","url":"../01-arrays-strings-patterns/index.html"},{"title":"📊 Arrays & Strings - Complete Guide","track":"01_Arrays_Strings","text":"# 📊 Arrays & Strings - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [Common Patterns](#common-patterns) - [Files in This Topic]","url":"../01-arrays-strings-readme/index.html"},{"title":"🔗 Linked List - Code Templates","track":"02_Linked_Lists","text":"# 🔗 Linked List - Code Templates Quick-reference code snippets for common linked list operations. Copy and modify as needed! --- ## Basic Node Definition ### C++ Implementation ``","url":"../02-linked-lists-code-templates/index.html"},{"title":"🔗 Linked Lists - Interview FAQs","track":"02_Linked_Lists","text":"# 🔗 Linked Lists - Interview FAQs Common interview questions and best answers about linked lists. --- ## Conceptual Questions ### Q1: What is a linked list? How does it differ fro","url":"../02-linked-lists-interview-faqs/index.html"},{"title":"🔗 Linked List Patterns - Detailed Guide","track":"02_Linked_Lists","text":"# 🔗 Linked List Patterns - Detailed Guide ## Pattern Categories ### 1. Core Manipulation ### 2. Reversal Patterns ### 3. Two-Pointer Strategies ### 4. Merge & Partition ### 5. Sor","url":"../02-linked-lists-patterns/index.html"},{"title":"🔗 Linked Lists - Practice Problems","track":"02_Linked_Lists","text":"# 🔗 Linked Lists - Practice Problems Problems organized by pattern and difficulty level. --- ## Pattern 1: Core Manipulation ### Traversal & Cleanup | # | Problem | Difficulty | L","url":"../02-linked-lists-practice-problems/index.html"},{"title":"🔗 Linked Lists - Complete Guide","track":"02_Linked_Lists","text":"# 🔗 Linked Lists - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [When to Use](#when-to-use) - [Common Patterns](#common-pattern","url":"../02-linked-lists-readme/index.html"},{"title":"🥞 Stack - Complete Guide","track":"03_Stack","text":"# 🥞 Stack - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [Common Patterns](#common-patterns) - [Files in This Topic](#files-in-","url":"../03-stack-readme/index.html"},{"title":"🎯 Queue - Complete Guide","track":"04_Queue","text":"# 🎯 Queue - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [Common Patterns](#common-patterns) - [Files in This Topic](#files-in-","url":"../04-queue-readme/index.html"},{"title":"🔄 Recursion & Backtracking - Complete Guide","track":"05_Recursion_Backtracking","text":"# 🔄 Recursion & Backtracking - Complete Guide ## 📋 Overview **Recursion**: A function that calls itself to solve smaller instances of the same problem. **Backtracking**: Systemat","url":"../05-recursion-backtracking-readme/index.html"},{"title":"🌳 Tree - Complete Guide","track":"06_Tree","text":"# 🌳 Tree - Complete Guide ## 📋 Overview Trees are hierarchical data structures with a root node and child nodes. **Key Concepts:** - **Binary Tree**: Each node has at most 2 chil","url":"../06-tree-readme/index.html"},{"title":"🕸️ Graph - Complete Guide","track":"07_Graph","text":"# 🕸️ Graph - Complete Guide ## 📋 Overview Graphs represent relationships between objects using vertices (nodes) and edges (connections). **Types:** - **Directed vs Undirected**: ","url":"./index.html"},{"title":"⛰️ Heap & Priority Queue - Complete Guide","track":"08_Heap_PriorityQueue","text":"# ⛰️ Heap & Priority Queue - Complete Guide ## 📋 Overview A **Heap** is a complete binary tree where each node satisfies the heap property: - **Min Heap**: Parent ≤ Children - **M","url":"../08-heap-priorityqueue-readme/index.html"},{"title":"#️⃣ Hashing - Complete Guide","track":"09_Hashing","text":"# #️⃣ Hashing - Complete Guide ## 📋 Overview **Hash Table** (Hash Map/Set) provides O(1) average-case lookup, insertion, and deletion. **Key Concepts**: - **Hash Function**: Maps ","url":"../09-hashing-readme/index.html"},{"title":"🌲 Trie - Complete Guide","track":"10_Trie","text":"# 🌲 Trie - Complete Guide ## 📋 Overview A **Trie** (prefix tree) is a tree-like data structure for storing strings where each path from root to node represents a string prefix. *","url":"../10-trie-readme/index.html"},{"title":"💎 Dynamic Programming - Complete Guide","track":"11_Dynamic_Programming","text":"# 💎 Dynamic Programming - Complete Guide ## 📋 Overview **Dynamic Programming** solves problems by breaking them into overlapping subproblems and storing results to avoid recomput","url":"../11-dynamic-programming-readme/index.html"},{"title":"💰 Greedy Algorithms - Complete Guide","track":"12_Greedy","text":"# 💰 Greedy Algorithms - Complete Guide ## 📋 Overview **Greedy** algorithms make locally optimal choices at each step, hoping to find a global optimum. **Key Property**: **Greedy ","url":"../12-greedy-readme/index.html"},{"title":"🔍 Sorting & Searching - Complete Guide","track":"13_Sorting_Searching","text":"# 🔍 Sorting & Searching - Complete Guide ## 📋 Sorting Algorithms ### Quick Reference | Algorithm | Best | Average | Worst | Space | Stable | |-----------|------|---------|-------","url":"../13-sorting-searching-readme/index.html"},{"title":"🔢 Bit Manipulation - Complete Guide","track":"14_Bit_Manipulation","text":"# 🔢 Bit Manipulation - Complete Guide ## 📋 Basic Operations ```cpp // AND: Both bits must be 1 a & b; // 5 & 3 = 1 (101 & 011 = 001) // OR: At least one bit is 1 a | b; // 5 | 3 ","url":"../14-bit-manipulation-readme/index.html"},{"title":"📐 Math & Number Theory - Complete Guide","track":"15_Math_Number_Theory","text":"# 📐 Math & Number Theory - Complete Guide ## 📋 Common Operations ### GCD (Greatest Common Divisor) ```cpp #include <numeric> int gcd(int a, int b) { return std::gcd(a, b); } int ","url":"../15-math-number-theory-readme/index.html"},{"title":"GRAPH","track":"Overview","text":"Graph Pattern │ ├── Graph Traversal │ ├── BFS │ └── DFS │ ├── Connectivity Problems │ ├── Number of Islands │ ├── Connected Components │ └── Friend Circles │ ├── Cycle Detection │ ","url":"../graph/index.html"},{"title":"HASHING","track":"Overview","text":"Hashing Pattern │ ├── Frequency Counting │ ├── Two Sum │ ├── Group Anagrams │ └── Top K Frequent Elements │ ├── Prefix Sum + HashMap │ ├── Subarray Sum Equals K │ ├── Continuous Su","url":"../hashing/index.html"},{"title":"HEAP  PRIORITY QUEUE","track":"Overview","text":"Heap Pattern │ ├── K-Element Problems │ ├── Kth Largest Element │ ├── Top K Frequent Elements │ └── K Closest Points │ ├── Streaming Problems │ ├── Median From Data Stream │ └── Co","url":"../heap-priority-queue/index.html"},{"title":"QUEUE","track":"Overview","text":"Queue Pattern │ ├── Basic Queue Design │ ├── Implement Queue Using Stacks │ └── Design Circular Queue │ ├── BFS / Level Order Processing │ ├── Binary Tree Level Order │ ├── Rotting","url":"../queue/index.html"},{"title":"DSA Interview Preparation - Complete Revision Notes","track":"Overview","text":"# DSA Interview Preparation - Complete Revision Notes Welcome to the DSA Interview Questions repository. This guide is a pattern-first revision map for coding interviews: data stru","url":"../readme/index.html"},{"title":"Stack.md","track":"Overview","text":"Stack Pattern │ ├── Basic Stack Simulation │ ├── Valid Parentheses │ ├── Implement Stack Using Queue │ └── Min Stack │ ├── Expression Evaluation │ ├── Infix → Postfix / Prefix │ ├─","url":"../stack-md/index.html"},{"title":"TREE","track":"Overview","text":"Tree Pattern │ ├── Traversal Techniques │ ├── DFS Traversals │ │ ├── Preorder │ │ ├── Inorder │ │ └── Postorder │ │ │ └── BFS Traversal │ └── Level Order Variants │ ├── Tree Constr","url":"../tree/index.html"},{"title":"TRIE","track":"Overview","text":"Trie Pattern │ ├── Prefix Searching │ ├── Implement Trie │ ├── Search Suggestions │ └── Longest Common Prefix │ ├── Word Search │ ├── Word Search II │ └── Dictionary Search │ └── B","url":"../trie/index.html"},{"title":"⏱️ Complexity Cheatsheet","track":"_Resources","text":"# ⏱️ Complexity Cheatsheet Quick reference for time and space complexity of common operations. --- ## Arrays | Operation | Time | Space | |-----------|------|-------| | Access | O(","url":"../resources-complexity-cheatsheet/index.html"},{"title":"💡 Interview Tips & Strategies","track":"_Resources","text":"# 💡 Interview Tips & Strategies Proven strategies for acing technical coding interviews. --- ## Before the Interview ### 1. Preparation Strategy **Study Plan (8 weeks)**: - **Week","url":"../resources-interview-tips/index.html"},{"title":"🎯 Pattern Recognition Guide","track":"_Resources","text":"# 🎯 Pattern Recognition Guide How to identify which data structure or algorithm pattern to use. --- ## Problem Keywords → Pattern Mapping ### Array & String Keywords | Keywords | ","url":"../resources-pattern-recognition/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

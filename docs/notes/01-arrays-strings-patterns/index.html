@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="📊 Arrays &amp; Strings Patterns - Detailed Guide" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>📊 Arrays &amp; Strings Patterns - Detailed Guide — DSA Interview Notes</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">DSA Interview Notes</span>
+          <span class="brand-tagline">Patterns · Templates · Practice</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link active" href="../../tracks/01-arrays-strings/index.html" title="01_Arrays_Strings">T1</a></li><li><a class="nav-link" href="../../tracks/02-linked-lists/index.html" title="02_Linked_Lists">T2</a></li><li><a class="nav-link" href="../../tracks/03-stack/index.html" title="03_Stack">T3</a></li><li><a class="nav-link" href="../../tracks/04-queue/index.html" title="04_Queue">T4</a></li><li><a class="nav-link" href="../../tracks/05-recursion-backtracking/index.html" title="05_Recursion_Backtracking">T5</a></li><li><a class="nav-link" href="../../tracks/06-tree/index.html" title="06_Tree">T6</a></li><li><a class="nav-link" href="../../tracks/07-graph/index.html" title="07_Graph">T7</a></li><li><a class="nav-link" href="../../tracks/08-heap-priorityqueue/index.html" title="08_Heap_PriorityQueue">T8</a></li><li><a class="nav-link" href="../../tracks/09-hashing/index.html" title="09_Hashing">T9</a></li><li><a class="nav-link" href="../../tracks/10-trie/index.html" title="10_Trie">T10</a></li><li><a class="nav-link" href="../../tracks/11-dynamic-programming/index.html" title="11_Dynamic_Programming">T11</a></li><li><a class="nav-link" href="../../tracks/12-greedy/index.html" title="12_Greedy">T12</a></li><li><a class="nav-link" href="../../tracks/13-sorting-searching/index.html" title="13_Sorting_Searching">T13</a></li><li><a class="nav-link" href="../../tracks/14-bit-manipulation/index.html" title="14_Bit_Manipulation">T14</a></li><li><a class="nav-link" href="../../tracks/15-math-number-theory/index.html" title="15_Math_Number_Theory">T15</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T16</a></li><li><a class="nav-link" href="../../tracks/resources/index.html" title="_Resources">T17</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link active" href="../../tracks/01-arrays-strings/index.html">01_Arrays_Strings</a></li><li><a class="mobile-nav-link" href="../../tracks/02-linked-lists/index.html">02_Linked_Lists</a></li><li><a class="mobile-nav-link" href="../../tracks/03-stack/index.html">03_Stack</a></li><li><a class="mobile-nav-link" href="../../tracks/04-queue/index.html">04_Queue</a></li><li><a class="mobile-nav-link" href="../../tracks/05-recursion-backtracking/index.html">05_Recursion_Backtracking</a></li><li><a class="mobile-nav-link" href="../../tracks/06-tree/index.html">06_Tree</a></li><li><a class="mobile-nav-link" href="../../tracks/07-graph/index.html">07_Graph</a></li><li><a class="mobile-nav-link" href="../../tracks/08-heap-priorityqueue/index.html">08_Heap_PriorityQueue</a></li><li><a class="mobile-nav-link" href="../../tracks/09-hashing/index.html">09_Hashing</a></li><li><a class="mobile-nav-link" href="../../tracks/10-trie/index.html">10_Trie</a></li><li><a class="mobile-nav-link" href="../../tracks/11-dynamic-programming/index.html">11_Dynamic_Programming</a></li><li><a class="mobile-nav-link" href="../../tracks/12-greedy/index.html">12_Greedy</a></li><li><a class="mobile-nav-link" href="../../tracks/13-sorting-searching/index.html">13_Sorting_Searching</a></li><li><a class="mobile-nav-link" href="../../tracks/14-bit-manipulation/index.html">14_Bit_Manipulation</a></li><li><a class="mobile-nav-link" href="../../tracks/15-math-number-theory/index.html">15_Math_Number_Theory</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/resources/index.html">_Resources</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/01-arrays-strings/index.html">01_Arrays_Strings</a> / <span>📊 Arrays &amp; Strings Patterns - Detailed Guide</span></p>
+        <article class="prose"><h1 id="arrays-strings-patterns-detailed-guide">📊 Arrays &amp; Strings Patterns - Detailed Guide</h1>
+<p>Based on the most common interview patterns.</p>
+<hr />
+<h2 id="pattern-1-two-pointers">Pattern 1: Two Pointers</h2>
+<h3 id="1-1-opposite-direction-left-right">1.1 Opposite Direction (Left-Right)</h3>
+<p><strong>Concept</strong>: One pointer from start, one from end, move towards each other</p>
+<p><strong>When to Use</strong>:</p>
+<ul>
+<li>Palindrome check</li>
+<li>Two sum in sorted array</li>
+<li>Container with most water</li>
+<li>Trapping rain water</li>
+</ul>
+<p><strong>Template</strong>:</p>
+<pre><code>std::vector&lt;int&gt; twoSum(std::vector&lt;int&gt;&amp; arr, int target) {
+    int left = 0, right = arr.size() - 1;
+    
+    while (left &lt; right) {
+        int current_sum = arr[left] + arr[right];
+        
+        if (current_sum == target) {
+            return {left, right};
+        } else if (current_sum &lt; target) {
+            left++;
+        } else {
+            right--;
+        }
+    }
+    
+    return {};
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(1)</p>
+<p><strong>Key Problems</strong>:</p>
+<ul>
+<li>LeetCode 167: Two Sum II</li>
+<li>LeetCode 15: 3Sum</li>
+<li>LeetCode 11: Container With Most Water</li>
+<li>LeetCode 42: Trapping Rain Water</li>
+</ul>
+<hr />
+<h3 id="1-2-same-direction-fast-slow">1.2 Same Direction (Fast-Slow)</h3>
+<p><strong>Concept</strong>: Both pointers move forward at different speeds or conditions</p>
+<p><strong>When to Use</strong>:</p>
+<ul>
+<li>Remove duplicates in-place</li>
+<li>Move zeros</li>
+<li>Partition array</li>
+</ul>
+<p><strong>Template</strong> (Remove Duplicates):</p>
+<pre><code>int removeDuplicates(std::vector&lt;int&gt;&amp; nums) {
+    if (nums.empty()) {
+        return 0;
+    }
+    
+    int slow = 0;
+    for (int fast = 1; fast &lt; nums.size(); fast++) {
+        if (nums[fast] != nums[slow]) {
+            slow++;
+            nums[slow] = nums[fast];
+        }
+    }
+    
+    return slow + 1;
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(1)</p>
+<p><strong>Key Problems</strong>:</p>
+<ul>
+<li>LeetCode 26: Remove Duplicates from Sorted Array</li>
+<li>LeetCode 27: Remove Element</li>
+<li>LeetCode 283: Move Zeroes</li>
+<li>LeetCode 80: Remove Duplicates II</li>
+</ul>
+<hr />
+<h2 id="pattern-2-sliding-window">Pattern 2: Sliding Window</h2>
+<h3 id="2-1-fixed-size-window">2.1 Fixed Size Window</h3>
+<p><strong>Concept</strong>: Maintain a window of fixed size k</p>
+<p><strong>Template</strong>:</p>
+<pre><code>int maxSumSubarray(std::vector&lt;int&gt;&amp; arr, int k) {
+    if (arr.size() &lt; k) {
+        return 0;
+    }
+    
+    // Initial window
+    int window_sum = 0;
+    for (int i = 0; i &lt; k; i++) window_sum += arr[i];
+    int max_sum = window_sum;
+    
+    // Slide window
+    for (int i = k; i &lt; arr.size(); i++) {
+        window_sum += arr[i] - arr[i - k];
+        max_sum = std::max(max_sum, window_sum);
+    }
+    
+    return max_sum;
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(1)</p>
+<hr />
+<h3 id="2-2-variable-size-window">2.2 Variable Size Window</h3>
+<p><strong>Concept</strong>: Window expands/contracts based on condition</p>
+<p><strong>Template</strong> (Longest Substring Without Repeating):</p>
+<pre><code>int lengthOfLongestSubstring(std::string s) {
+    std::unordered_set&lt;char&gt; char_set;
+    int left = 0;
+    int result = 0;
+    
+    for (int right = 0; right &lt; s.length(); right++) {
+        while (char_set.count(s[right])) {
+            char_set.erase(s[left]);
+            left++;
+        }
+        
+        char_set.insert(s[right]);
+        result = std::max(result, right - left + 1);
+    }
+    
+    return result;
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(k) where k is character set size</p>
+<p><strong>Key Problems</strong>:</p>
+<ul>
+<li>LeetCode 3: Longest Substring Without Repeating Characters</li>
+<li>LeetCode 76: Minimum Window Substring</li>
+<li>LeetCode 438: Find All Anagrams in a String</li>
+<li>LeetCode 567: Permutation in String</li>
+<li>LeetCode 209: Minimum Size Subarray Sum</li>
+</ul>
+<hr />
+<h2 id="pattern-3-prefix-sum">Pattern 3: Prefix Sum</h2>
+<h3 id="3-1-basic-prefix-sum">3.1 Basic Prefix Sum</h3>
+<p><strong>Concept</strong>: Precompute cumulative sums for O(1) range queries</p>
+<p><strong>Template</strong>:</p>
+<pre><code>class RangeSumQuery {
+    std::vector&lt;int&gt; prefix;
+public:
+    RangeSumQuery(std::vector&lt;int&gt;&amp; nums) {
+        // Build prefix sum
+        prefix.assign(nums.size() + 1, 0);
+        for (int i = 0; i &lt; nums.size(); i++) {
+            prefix[i + 1] = prefix[i] + nums[i];
+        }
+    }
+    
+    // Query sum from index i to j
+    int query(int i, int j) {
+        return prefix[j + 1] - prefix[i];
+    }
+};</code></pre>
+<p><strong>Time</strong>: O(n) preprocessing, O(1) query | <strong>Space</strong>: O(n)</p>
+<hr />
+<h3 id="3-2-prefix-sum-hashmap">3.2 Prefix Sum + HashMap</h3>
+<p><strong>Concept</strong>: Use prefix sum with hashmap for subarray problems</p>
+<p><strong>Template</strong> (Subarray Sum Equals K):</p>
+<pre><code>int subarraySum(std::vector&lt;int&gt;&amp; nums, int k) {
+    int count = 0;
+    int prefix_sum = 0;
+    std::unordered_map&lt;int, int&gt; sum_freq;
+    sum_freq[0] = 1;  // prefix_sum -&gt; frequency
+    
+    for (int num : nums) {
+        prefix_sum += num;
+        
+        // Check if (prefix_sum - k) exists
+        if (sum_freq.count(prefix_sum - k)) {
+            count += sum_freq[prefix_sum - k];
+        }
+        
+        sum_freq[prefix_sum]++;
+    }
+    
+    return count;
+}</code></pre>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(n)</p>
+<p><strong>Key Problems</strong>:</p>
+<ul>
+<li>LeetCode 560: Subarray Sum Equals K</li>
+<li>LeetCode 974: Subarray Sums Divisible by K</li>
+<li>LeetCode 523: Continuous Subarray Sum</li>
+<li>LeetCode 525: Contiguous Array</li>
+</ul>
+<hr />
+<h2 id="pattern-4-kadane-s-algorithm">Pattern 4: Kadane's Algorithm</h2>
+<p><strong>Concept</strong>: Maximum subarray sum using dynamic programming</p>
+<p><strong>Template</strong>:</p>
+<pre><code>int maxSubArray(std::vector&lt;int&gt;&amp; nums) {
+    int max_ending_here = nums[0];
+    int max_so_far = nums[0];
+    
+    for (size_t i = 1; i &lt; nums.size(); i++) {
+        max_ending_here = std::max(nums[i], max_ending_here + nums[i]);
+        max_so_far = std::max(max_so_far, max_ending_here);
+    }
+    
+    return max_so_far;
+}</code></pre>
+<p><strong>Explanation</strong>:</p>
+<ul>
+<li><code>max_ending_here</code>: Max sum ending at current position</li>
+<li>At each position: either extend previous subarray or start new</li>
+</ul>
+<p><strong>Time</strong>: O(n) | <strong>Space</strong>: O(1)</p>
+<p><strong>Variants</strong>:</p>
+<ul>
+<li>Maximum subarray sum</li>
+<li>Maximum circular subarray sum</li>
+<li>Maximum product subarray</li>
+</ul>
+<p><strong>Key Problems</strong>:</p>
+<ul>
+<li>LeetCode 53: Maximum Subarray</li>
+<li>LeetCode 918: Maximum Sum Circular Subarray</li>
+<li>LeetCode 152: Maximum Product Subarray</li>
+</ul>
+<hr />
+<h2 id="pattern-5-matrix-traversal">Pattern 5: Matrix Traversal</h2>
+<h3 id="5-1-spiral-order">5.1 Spiral Order</h3>
+<p><strong>Template</strong>:</p>
+<pre><code>std::vector&lt;int&gt; spiralOrder(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; matrix) {
+    if (matrix.empty()) return {};
+    
+    std::vector&lt;int&gt; result;
+    int top = 0, bottom = matrix.size() - 1;
+    int left = 0, right = matrix[0].size() - 1;
+    
+    while (top &lt;= bottom &amp;&amp; left &lt;= right) {
+        // Right
+        for (int col = left; col &lt;= right; col++) {
+            result.push_back(matrix[top][col]);
+        }
+        top++;
+        
+        // Down
+        for (int row = top; row &lt;= bottom; row++) {
+            result.push_back(matrix[row][right]);
+        }
+        right--;
+        
+        if (top &lt;= bottom) {
+            // Left
+            for (int col = right; col &gt;= left; col--) {
+                result.push_back(matrix[bottom][col]);
+            }
+            bottom--;
+        }
+        
+        if (left &lt;= right) {
+            // Up
+            for (int row = bottom; row &gt;= top; row--) {
+                result.push_back(matrix[row][left]);
+            }
+            left++;
+        }
+    }
+    
+    return result;
+}</code></pre>
+<p><strong>Key Problems</strong>:</p>
+<ul>
+<li>LeetCode 54: Spiral Matrix</li>
+<li>LeetCode 59: Spiral Matrix II</li>
+<li>LeetCode 48: Rotate Image</li>
+</ul>
+<hr />
+<h3 id="5-2-diagonal-traversal">5.2 Diagonal Traversal</h3>
+<p><strong>Template</strong>:</p>
+<pre><code>std::vector&lt;int&gt; findDiagonalOrder(std::vector&lt;std::vector&lt;int&gt;&gt;&amp; matrix) {
+    if (matrix.empty()) return {};
+    
+    int rows = matrix.size(), cols = matrix[0].size();
+    std::vector&lt;int&gt; result;
+    
+    for (int d = 0; d &lt; rows + cols - 1; d++) {
+        std::vector&lt;int&gt; intermediate;
+        
+        // Determine starting point
+        int row = (d &lt; cols) ? 0 : d - cols + 1;
+        int col = (d &lt; cols) ? d : cols - 1;
+        
+        // Traverse diagonal
+        while (row &lt; rows &amp;&amp; col &gt;= 0) {
+            intermediate.push_back(matrix[row][col]);
+            row++;
+            col--;
+        }
+        
+        // Reverse every other diagonal
+        if (d % 2 == 0) {
+            std::reverse(intermediate.begin(), intermediate.end());
+        }
+        result.insert(result.end(), intermediate.begin(), intermediate.end());
+    }
+    
+    return result;
+}</code></pre>
+<hr />
+<h2 id="pattern-6-string-algorithms">Pattern 6: String Algorithms</h2>
+<h3 id="6-1-palindrome">6.1 Palindrome</h3>
+<p><strong>Template</strong> (Two Pointers):</p>
+<pre><code>bool isPalindrome(std::string s) {
+    int left = 0, right = s.length() - 1;
+    
+    while (left &lt; right) {
+        if (s[left] != s[right]) {
+            return false;
+        }
+        left++;
+        right--;
+    }
+    
+    return true;
+}</code></pre>
+<p><strong>Template</strong> (Expand Around Center):</p>
+<pre><code>std::string longestPalindrome(std::string s) {
+    auto expandAroundCenter = [&amp;](int left, int right) {
+        while (left &gt;= 0 &amp;&amp; right &lt; s.length() &amp;&amp; s[left] == s[right]) {
+            left--;
+            right++;
+        }
+        return right - left - 1;
+    };
+    
+    int start = 0, max_len = 0;
+    
+    for (int i = 0; i &lt; s.length(); i++) {
+        // Odd length palindrome
+        int len1 = expandAroundCenter(i, i);
+        // Even length palindrome
+        int len2 = expandAroundCenter(i, i + 1);
+        
+        int len = std::max(len1, len2);
+        if (len &gt; max_len) {
+            max_len = len;
+            start = i - (len - 1) / 2;
+        }
+    }
+    
+    return s.substr(start, max_len);
+}</code></pre>
+<p><strong>Key Problems</strong>:</p>
+<ul>
+<li>LeetCode 5: Longest Palindromic Substring</li>
+<li>LeetCode 647: Palindromic Substrings</li>
+<li>LeetCode 125: Valid Palindrome</li>
+</ul>
+<hr />
+<h3 id="6-2-anagram">6.2 Anagram</h3>
+<p><strong>Template</strong>:</p>
+<pre><code>std::vector&lt;std::vector&lt;std::string&gt;&gt; groupAnagrams(std::vector&lt;std::string&gt;&amp; strs) {
+    std::unordered_map&lt;std::string, std::vector&lt;std::string&gt;&gt; anagrams;
+    
+    for (const std::string&amp; s : strs) {
+        std::string key = s;
+        std::sort(key.begin(), key.end());
+        anagrams[key].push_back(s);
+    }
+    
+    std::vector&lt;std::vector&lt;std::string&gt;&gt; result;
+    for (auto&amp; pair : anagrams) {
+        result.push_back(pair.second);
+    }
+    return result;
+}</code></pre>
+<p><strong>Alternative</strong> (Character count):</p>
+<pre><code>bool isAnagram(std::string s, std::string t) {
+    if (s.length() != t.length()) return false;
+    std::unordered_map&lt;char, int&gt; count;
+    for (char c : s) count[c]++;
+    for (char c : t) {
+        if (--count[c] &lt; 0) return false;
+    }
+    return true;
+}</code></pre>
+<p><strong>Key Problems</strong>:</p>
+<ul>
+<li>LeetCode 242: Valid Anagram</li>
+<li>LeetCode 49: Group Anagrams</li>
+<li>LeetCode 438: Find All Anagrams</li>
+</ul>
+<hr />
+<h3 id="6-3-pattern-matching-kmp-algorithm">6.3 Pattern Matching (KMP Algorithm)</h3>
+<p><strong>Template</strong>:</p>
+<pre><code>int strStr(std::string haystack, std::string needle) {
+    if (needle.empty()) return 0;
+    
+    // Build LPS array
+    std::vector&lt;int&gt; lps(needle.length(), 0);
+    int j = 0;
+    for (int i = 1; i &lt; needle.length(); i++) {
+        while (j &gt; 0 &amp;&amp; needle[i] != needle[j]) {
+            j = lps[j - 1];
+        }
+        if (needle[i] == needle[j]) {
+            j++;
+            lps[i] = j;
+        }
+    }
+    
+    // Search
+    j = 0;
+    for (int i = 0; i &lt; haystack.length(); i++) {
+        while (j &gt; 0 &amp;&amp; haystack[i] != needle[j]) {
+            j = lps[j - 1];
+        }
+        if (haystack[i] == needle[j]) {
+            j++;
+        }
+        if (j == needle.length()) {
+            return i - j + 1;
+        }
+    }
+    
+    return -1;
+}</code></pre>
+<p><strong>Time</strong>: O(n + m) | <strong>Space</strong>: O(m)</p>
+<hr />
+<h2 id="pattern-7-in-place-modification">Pattern 7: In-Place Modification</h2>
+<h3 id="7-1-reverse-array">7.1 Reverse Array</h3>
+<pre><code>void reverse(std::vector&lt;int&gt;&amp; arr) {
+    int left = 0, right = arr.size() - 1;
+    while (left &lt; right) {
+        std::swap(arr[left], arr[right]);
+        left++;
+        right--;
+    }
+}</code></pre>
+<h3 id="7-2-rotate-array">7.2 Rotate Array</h3>
+<pre><code>void reverse(std::vector&lt;int&gt;&amp; nums, int left, int right) {
+    while (left &lt; right) {
+        std::swap(nums[left], nums[right]);
+        left++;
+        right--;
+    }
+}
+
+void rotate(std::vector&lt;int&gt;&amp; nums, int k) {
+    if (nums.empty()) return;
+    k %= nums.size();
+    // Reverse entire array
+    reverse(nums, 0, nums.size() - 1);
+    // Reverse first k elements
+    reverse(nums, 0, k - 1);
+    // Reverse remaining
+    reverse(nums, k, nums.size() - 1);
+}</code></pre>
+<p><strong>Key Problems</strong>:</p>
+<ul>
+<li>LeetCode 189: Rotate Array</li>
+<li>LeetCode 151: Reverse Words in a String</li>
+</ul>
+<hr />
+<h2 id="summary-table">Summary Table</h2>
+<div class="table-wrap"><table><thead><tr><th>Pattern</th><th>Key Technique</th><th>Time</th><th>Space</th><th>Common Use Cases</th></tr></thead><tbody>
+<tr><td>Two Pointers (Opposite)</td><td>Left-right convergence</td><td>O(n)</td><td>O(1)</td><td>Two sum, palindrome</td></tr>
+<tr><td>Two Pointers (Same)</td><td>Fast-slow</td><td>O(n)</td><td>O(1)</td><td>Remove duplicates</td></tr>
+<tr><td>Sliding Window (Fixed)</td><td>Add right, remove left</td><td>O(n)</td><td>O(1)</td><td>Max sum subarray</td></tr>
+<tr><td>Sliding Window (Variable)</td><td>Expand/contract</td><td>O(n)</td><td>O(k)</td><td>Longest substring</td></tr>
+<tr><td>Prefix Sum</td><td>Cumulative sum</td><td>O(n)</td><td>O(n)</td><td>Range sum query</td></tr>
+<tr><td>Prefix Sum + HashMap</td><td>Sum to count mapping</td><td>O(n)</td><td>O(n)</td><td>Subarray sum = k</td></tr>
+<tr><td>Kadane's Algorithm</td><td>DP on subarray</td><td>O(n)</td><td>O(1)</td><td>Max subarray sum</td></tr>
+<tr><td>Matrix Spiral</td><td>Boundary shrinking</td><td>O(mn)</td><td>O(1)</td><td>Spiral traversal</td></tr>
+<tr><td>Palindrome</td><td>Expand from center</td><td>O(n²)</td><td>O(1)</td><td>Longest palindrome</td></tr>
+<tr><td>Anagram</td><td>Sorting or counting</td><td>O(n log n)</td><td>O(n)</td><td>Group anagrams</td></tr>
+</tbody></table></div>
+<hr />
+<p><a href="./README.md">← Back to README</a> | <a href="./Code_Templates.md">Next: Code Templates →</a></p></article>
+        <div class="pager">
+          <span></span>
+          <a href="../01-arrays-strings-readme/index.html">📊 Arrays &amp; Strings - Complete Guide →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>DSA Interview Notes is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"📊 Arrays & Strings Patterns - Detailed Guide","track":"01_Arrays_Strings","text":"# 📊 Arrays & Strings Patterns - Detailed Guide Based on the most common interview patterns. --- ## Pattern 1: Two Pointers ### 1.1 Opposite Direction (Left-Right) **Concept**: One","url":"./index.html"},{"title":"📊 Arrays & Strings - Complete Guide","track":"01_Arrays_Strings","text":"# 📊 Arrays & Strings - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [Common Patterns](#common-patterns) - [Files in This Topic]","url":"../01-arrays-strings-readme/index.html"},{"title":"🔗 Linked List - Code Templates","track":"02_Linked_Lists","text":"# 🔗 Linked List - Code Templates Quick-reference code snippets for common linked list operations. Copy and modify as needed! --- ## Basic Node Definition ### C++ Implementation ``","url":"../02-linked-lists-code-templates/index.html"},{"title":"🔗 Linked Lists - Interview FAQs","track":"02_Linked_Lists","text":"# 🔗 Linked Lists - Interview FAQs Common interview questions and best answers about linked lists. --- ## Conceptual Questions ### Q1: What is a linked list? How does it differ fro","url":"../02-linked-lists-interview-faqs/index.html"},{"title":"🔗 Linked List Patterns - Detailed Guide","track":"02_Linked_Lists","text":"# 🔗 Linked List Patterns - Detailed Guide ## Pattern Categories ### 1. Core Manipulation ### 2. Reversal Patterns ### 3. Two-Pointer Strategies ### 4. Merge & Partition ### 5. Sor","url":"../02-linked-lists-patterns/index.html"},{"title":"🔗 Linked Lists - Practice Problems","track":"02_Linked_Lists","text":"# 🔗 Linked Lists - Practice Problems Problems organized by pattern and difficulty level. --- ## Pattern 1: Core Manipulation ### Traversal & Cleanup | # | Problem | Difficulty | L","url":"../02-linked-lists-practice-problems/index.html"},{"title":"🔗 Linked Lists - Complete Guide","track":"02_Linked_Lists","text":"# 🔗 Linked Lists - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [When to Use](#when-to-use) - [Common Patterns](#common-pattern","url":"../02-linked-lists-readme/index.html"},{"title":"🥞 Stack - Complete Guide","track":"03_Stack","text":"# 🥞 Stack - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [Common Patterns](#common-patterns) - [Files in This Topic](#files-in-","url":"../03-stack-readme/index.html"},{"title":"🎯 Queue - Complete Guide","track":"04_Queue","text":"# 🎯 Queue - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [Common Patterns](#common-patterns) - [Files in This Topic](#files-in-","url":"../04-queue-readme/index.html"},{"title":"🔄 Recursion & Backtracking - Complete Guide","track":"05_Recursion_Backtracking","text":"# 🔄 Recursion & Backtracking - Complete Guide ## 📋 Overview **Recursion**: A function that calls itself to solve smaller instances of the same problem. **Backtracking**: Systemat","url":"../05-recursion-backtracking-readme/index.html"},{"title":"🌳 Tree - Complete Guide","track":"06_Tree","text":"# 🌳 Tree - Complete Guide ## 📋 Overview Trees are hierarchical data structures with a root node and child nodes. **Key Concepts:** - **Binary Tree**: Each node has at most 2 chil","url":"../06-tree-readme/index.html"},{"title":"🕸️ Graph - Complete Guide","track":"07_Graph","text":"# 🕸️ Graph - Complete Guide ## 📋 Overview Graphs represent relationships between objects using vertices (nodes) and edges (connections). **Types:** - **Directed vs Undirected**: ","url":"../07-graph-readme/index.html"},{"title":"⛰️ Heap & Priority Queue - Complete Guide","track":"08_Heap_PriorityQueue","text":"# ⛰️ Heap & Priority Queue - Complete Guide ## 📋 Overview A **Heap** is a complete binary tree where each node satisfies the heap property: - **Min Heap**: Parent ≤ Children - **M","url":"../08-heap-priorityqueue-readme/index.html"},{"title":"#️⃣ Hashing - Complete Guide","track":"09_Hashing","text":"# #️⃣ Hashing - Complete Guide ## 📋 Overview **Hash Table** (Hash Map/Set) provides O(1) average-case lookup, insertion, and deletion. **Key Concepts**: - **Hash Function**: Maps ","url":"../09-hashing-readme/index.html"},{"title":"🌲 Trie - Complete Guide","track":"10_Trie","text":"# 🌲 Trie - Complete Guide ## 📋 Overview A **Trie** (prefix tree) is a tree-like data structure for storing strings where each path from root to node represents a string prefix. *","url":"../10-trie-readme/index.html"},{"title":"💎 Dynamic Programming - Complete Guide","track":"11_Dynamic_Programming","text":"# 💎 Dynamic Programming - Complete Guide ## 📋 Overview **Dynamic Programming** solves problems by breaking them into overlapping subproblems and storing results to avoid recomput","url":"../11-dynamic-programming-readme/index.html"},{"title":"💰 Greedy Algorithms - Complete Guide","track":"12_Greedy","text":"# 💰 Greedy Algorithms - Complete Guide ## 📋 Overview **Greedy** algorithms make locally optimal choices at each step, hoping to find a global optimum. **Key Property**: **Greedy ","url":"../12-greedy-readme/index.html"},{"title":"🔍 Sorting & Searching - Complete Guide","track":"13_Sorting_Searching","text":"# 🔍 Sorting & Searching - Complete Guide ## 📋 Sorting Algorithms ### Quick Reference | Algorithm | Best | Average | Worst | Space | Stable | |-----------|------|---------|-------","url":"../13-sorting-searching-readme/index.html"},{"title":"🔢 Bit Manipulation - Complete Guide","track":"14_Bit_Manipulation","text":"# 🔢 Bit Manipulation - Complete Guide ## 📋 Basic Operations ```cpp // AND: Both bits must be 1 a & b; // 5 & 3 = 1 (101 & 011 = 001) // OR: At least one bit is 1 a | b; // 5 | 3 ","url":"../14-bit-manipulation-readme/index.html"},{"title":"📐 Math & Number Theory - Complete Guide","track":"15_Math_Number_Theory","text":"# 📐 Math & Number Theory - Complete Guide ## 📋 Common Operations ### GCD (Greatest Common Divisor) ```cpp #include <numeric> int gcd(int a, int b) { return std::gcd(a, b); } int ","url":"../15-math-number-theory-readme/index.html"},{"title":"GRAPH","track":"Overview","text":"Graph Pattern │ ├── Graph Traversal │ ├── BFS │ └── DFS │ ├── Connectivity Problems │ ├── Number of Islands │ ├── Connected Components │ └── Friend Circles │ ├── Cycle Detection │ ","url":"../graph/index.html"},{"title":"HASHING","track":"Overview","text":"Hashing Pattern │ ├── Frequency Counting │ ├── Two Sum │ ├── Group Anagrams │ └── Top K Frequent Elements │ ├── Prefix Sum + HashMap │ ├── Subarray Sum Equals K │ ├── Continuous Su","url":"../hashing/index.html"},{"title":"HEAP  PRIORITY QUEUE","track":"Overview","text":"Heap Pattern │ ├── K-Element Problems │ ├── Kth Largest Element │ ├── Top K Frequent Elements │ └── K Closest Points │ ├── Streaming Problems │ ├── Median From Data Stream │ └── Co","url":"../heap-priority-queue/index.html"},{"title":"QUEUE","track":"Overview","text":"Queue Pattern │ ├── Basic Queue Design │ ├── Implement Queue Using Stacks │ └── Design Circular Queue │ ├── BFS / Level Order Processing │ ├── Binary Tree Level Order │ ├── Rotting","url":"../queue/index.html"},{"title":"DSA Interview Preparation - Complete Revision Notes","track":"Overview","text":"# DSA Interview Preparation - Complete Revision Notes Welcome to the DSA Interview Questions repository. This guide is a pattern-first revision map for coding interviews: data stru","url":"../readme/index.html"},{"title":"Stack.md","track":"Overview","text":"Stack Pattern │ ├── Basic Stack Simulation │ ├── Valid Parentheses │ ├── Implement Stack Using Queue │ └── Min Stack │ ├── Expression Evaluation │ ├── Infix → Postfix / Prefix │ ├─","url":"../stack-md/index.html"},{"title":"TREE","track":"Overview","text":"Tree Pattern │ ├── Traversal Techniques │ ├── DFS Traversals │ │ ├── Preorder │ │ ├── Inorder │ │ └── Postorder │ │ │ └── BFS Traversal │ └── Level Order Variants │ ├── Tree Constr","url":"../tree/index.html"},{"title":"TRIE","track":"Overview","text":"Trie Pattern │ ├── Prefix Searching │ ├── Implement Trie │ ├── Search Suggestions │ └── Longest Common Prefix │ ├── Word Search │ ├── Word Search II │ └── Dictionary Search │ └── B","url":"../trie/index.html"},{"title":"⏱️ Complexity Cheatsheet","track":"_Resources","text":"# ⏱️ Complexity Cheatsheet Quick reference for time and space complexity of common operations. --- ## Arrays | Operation | Time | Space | |-----------|------|-------| | Access | O(","url":"../resources-complexity-cheatsheet/index.html"},{"title":"💡 Interview Tips & Strategies","track":"_Resources","text":"# 💡 Interview Tips & Strategies Proven strategies for acing technical coding interviews. --- ## Before the Interview ### 1. Preparation Strategy **Study Plan (8 weeks)**: - **Week","url":"../resources-interview-tips/index.html"},{"title":"🎯 Pattern Recognition Guide","track":"_Resources","text":"# 🎯 Pattern Recognition Guide How to identify which data structure or algorithm pattern to use. --- ## Problem Keywords → Pattern Mapping ### Array & String Keywords | Keywords | ","url":"../resources-pattern-recognition/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

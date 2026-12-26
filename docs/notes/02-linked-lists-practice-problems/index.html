@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="🔗 Linked Lists - Practice Problems" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>🔗 Linked Lists - Practice Problems — DSA Interview Notes</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">DSA Interview Notes</span>
+          <span class="brand-tagline">Patterns · Templates · Practice</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/01-arrays-strings/index.html" title="01_Arrays_Strings">T1</a></li><li><a class="nav-link active" href="../../tracks/02-linked-lists/index.html" title="02_Linked_Lists">T2</a></li><li><a class="nav-link" href="../../tracks/03-stack/index.html" title="03_Stack">T3</a></li><li><a class="nav-link" href="../../tracks/04-queue/index.html" title="04_Queue">T4</a></li><li><a class="nav-link" href="../../tracks/05-recursion-backtracking/index.html" title="05_Recursion_Backtracking">T5</a></li><li><a class="nav-link" href="../../tracks/06-tree/index.html" title="06_Tree">T6</a></li><li><a class="nav-link" href="../../tracks/07-graph/index.html" title="07_Graph">T7</a></li><li><a class="nav-link" href="../../tracks/08-heap-priorityqueue/index.html" title="08_Heap_PriorityQueue">T8</a></li><li><a class="nav-link" href="../../tracks/09-hashing/index.html" title="09_Hashing">T9</a></li><li><a class="nav-link" href="../../tracks/10-trie/index.html" title="10_Trie">T10</a></li><li><a class="nav-link" href="../../tracks/11-dynamic-programming/index.html" title="11_Dynamic_Programming">T11</a></li><li><a class="nav-link" href="../../tracks/12-greedy/index.html" title="12_Greedy">T12</a></li><li><a class="nav-link" href="../../tracks/13-sorting-searching/index.html" title="13_Sorting_Searching">T13</a></li><li><a class="nav-link" href="../../tracks/14-bit-manipulation/index.html" title="14_Bit_Manipulation">T14</a></li><li><a class="nav-link" href="../../tracks/15-math-number-theory/index.html" title="15_Math_Number_Theory">T15</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T16</a></li><li><a class="nav-link" href="../../tracks/resources/index.html" title="_Resources">T17</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/01-arrays-strings/index.html">01_Arrays_Strings</a></li><li><a class="mobile-nav-link active" href="../../tracks/02-linked-lists/index.html">02_Linked_Lists</a></li><li><a class="mobile-nav-link" href="../../tracks/03-stack/index.html">03_Stack</a></li><li><a class="mobile-nav-link" href="../../tracks/04-queue/index.html">04_Queue</a></li><li><a class="mobile-nav-link" href="../../tracks/05-recursion-backtracking/index.html">05_Recursion_Backtracking</a></li><li><a class="mobile-nav-link" href="../../tracks/06-tree/index.html">06_Tree</a></li><li><a class="mobile-nav-link" href="../../tracks/07-graph/index.html">07_Graph</a></li><li><a class="mobile-nav-link" href="../../tracks/08-heap-priorityqueue/index.html">08_Heap_PriorityQueue</a></li><li><a class="mobile-nav-link" href="../../tracks/09-hashing/index.html">09_Hashing</a></li><li><a class="mobile-nav-link" href="../../tracks/10-trie/index.html">10_Trie</a></li><li><a class="mobile-nav-link" href="../../tracks/11-dynamic-programming/index.html">11_Dynamic_Programming</a></li><li><a class="mobile-nav-link" href="../../tracks/12-greedy/index.html">12_Greedy</a></li><li><a class="mobile-nav-link" href="../../tracks/13-sorting-searching/index.html">13_Sorting_Searching</a></li><li><a class="mobile-nav-link" href="../../tracks/14-bit-manipulation/index.html">14_Bit_Manipulation</a></li><li><a class="mobile-nav-link" href="../../tracks/15-math-number-theory/index.html">15_Math_Number_Theory</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li><li><a class="mobile-nav-link" href="../../tracks/resources/index.html">_Resources</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/02-linked-lists/index.html">02_Linked_Lists</a> / <span>🔗 Linked Lists - Practice Problems</span></p>
+        <article class="prose"><h1 id="linked-lists-practice-problems">🔗 Linked Lists - Practice Problems</h1>
+<p>Problems organized by pattern and difficulty level.</p>
+<hr />
+<h2 id="pattern-1-core-manipulation">Pattern 1: Core Manipulation</h2>
+<h3 id="traversal-cleanup">Traversal &amp; Cleanup</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>1</td><td>Remove Linked List Elements</td><td>Easy</td><td><a href="https://leetcode.com/problems/remove-linked-list-elements/">203</a></td><td>Use dummy node</td></tr>
+<tr><td>2</td><td>Delete Node in a Linked List</td><td>Medium</td><td><a href="https://leetcode.com/problems/delete-node-in-a-linked-list/">237</a></td><td>Copy next value</td></tr>
+</tbody></table></div>
+<h3 id="insertion-deletion">Insertion &amp; Deletion</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>3</td><td>Design Linked List</td><td>Medium</td><td><a href="https://leetcode.com/problems/design-linked-list/">707</a></td><td>Full implementation</td></tr>
+<tr><td>4</td><td>Delete N Nodes After M Nodes</td><td>Easy</td><td><a href="https://leetcode.com/problems/delete-n-nodes-after-m-nodes-of-a-linked-list/">1474</a></td><td>Count and skip</td></tr>
+<tr><td>5</td><td>Merge In Between Linked Lists</td><td>Medium</td><td><a href="https://leetcode.com/problems/merge-in-between-linked-lists/">1669</a></td><td>Link manipulation</td></tr>
+</tbody></table></div>
+<h3 id="reordering">Reordering</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>6</td><td>Swap Nodes in Pairs</td><td>Medium</td><td><a href="https://leetcode.com/problems/swap-nodes-in-pairs/">24</a></td><td>Classic swap pattern</td></tr>
+<tr><td>7</td><td>Rotate List</td><td>Medium</td><td><a href="https://leetcode.com/problems/rotate-list/">61</a></td><td>Find kth from end</td></tr>
+<tr><td>8</td><td>Reorder List</td><td>Medium</td><td><a href="https://leetcode.com/problems/reorder-list/">143</a></td><td>Find middle + reverse + merge</td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="pattern-2-reversal-patterns">Pattern 2: Reversal Patterns</h2>
+<h3 id="whole-list-reversal">Whole List Reversal</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>9</td><td>Reverse Linked List</td><td>Easy</td><td><a href="https://leetcode.com/problems/reverse-linked-list/">206</a></td><td>Master this!</td></tr>
+</tbody></table></div>
+<h3 id="sublist-reversal">Sublist Reversal</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>10</td><td>Reverse Linked List II</td><td>Medium</td><td><a href="https://leetcode.com/problems/reverse-linked-list-ii/">92</a></td><td>Reverse between m and n</td></tr>
+<tr><td>11</td><td>Reverse Nodes in k-Group</td><td>Hard</td><td><a href="https://leetcode.com/problems/reverse-nodes-in-k-group/">25</a></td><td>Reverse in groups</td></tr>
+<tr><td>12</td><td>Reverse Nodes in Even Length Groups</td><td>Medium</td><td><a href="https://leetcode.com/problems/reverse-nodes-in-even-length-groups/">2074</a></td><td>Conditional reversal</td></tr>
+</tbody></table></div>
+<h3 id="position-swaps">Position Swaps</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>13</td><td>Swapping Nodes in a Linked List</td><td>Medium</td><td><a href="https://leetcode.com/problems/swapping-nodes-in-a-linked-list/">1721</a></td><td>Two pointer approach</td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="pattern-3-two-pointer-strategies">Pattern 3: Two-Pointer Strategies</h2>
+<h3 id="fast-slow-detection">Fast &amp; Slow Detection</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>14</td><td>Linked List Cycle</td><td>Easy</td><td><a href="https://leetcode.com/problems/linked-list-cycle/">141</a></td><td>Floyd's algorithm</td></tr>
+<tr><td>15</td><td>Linked List Cycle II</td><td>Medium</td><td><a href="https://leetcode.com/problems/linked-list-cycle-ii/">142</a></td><td>Find cycle start</td></tr>
+<tr><td>16</td><td>Middle of the Linked List</td><td>Easy</td><td><a href="https://leetcode.com/problems/middle-of-the-linked-list/">876</a></td><td>Fast &amp; slow</td></tr>
+</tbody></table></div>
+<h3 id="relative-positioning">Relative Positioning</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>17</td><td>Remove Nth Node From End</td><td>Medium</td><td><a href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/">19</a></td><td>Two pointer with gap</td></tr>
+<tr><td>18</td><td>Delete the Middle Node</td><td>Medium</td><td><a href="https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/">2095</a></td><td>Fast &amp; slow variant</td></tr>
+</tbody></table></div>
+<h3 id="palindrome-symmetry">Palindrome &amp; Symmetry</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>19</td><td>Palindrome Linked List</td><td>Easy</td><td><a href="https://leetcode.com/problems/palindrome-linked-list/">234</a></td><td>Find middle + reverse + compare</td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="pattern-4-merge-partition">Pattern 4: Merge &amp; Partition</h2>
+<h3 id="merge-operations">Merge Operations</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>20</td><td>Merge Two Sorted Lists</td><td>Easy</td><td><a href="https://leetcode.com/problems/merge-two-sorted-lists/">21</a></td><td>Classic merge</td></tr>
+<tr><td>21</td><td>Merge k Sorted Lists</td><td>Hard</td><td><a href="https://leetcode.com/problems/merge-k-sorted-lists/">23</a></td><td>Use min heap</td></tr>
+</tbody></table></div>
+<h3 id="partition-split">Partition &amp; Split</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>22</td><td>Partition List</td><td>Medium</td><td><a href="https://leetcode.com/problems/partition-list/">86</a></td><td>Two lists approach</td></tr>
+<tr><td>23</td><td>Split Linked List in Parts</td><td>Medium</td><td><a href="https://leetcode.com/problems/split-linked-list-in-parts/">725</a></td><td>Calculate sizes</td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="pattern-5-sorting-ordering">Pattern 5: Sorting &amp; Ordering</h2>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>24</td><td>Sort List</td><td>Medium</td><td><a href="https://leetcode.com/problems/sort-list/">148</a></td><td>Merge sort</td></tr>
+<tr><td>25</td><td>Insertion Sort List</td><td>Medium</td><td><a href="https://leetcode.com/problems/insertion-sort-list/">147</a></td><td>Insertion sort</td></tr>
+<tr><td>26</td><td>Odd Even Linked List</td><td>Medium</td><td><a href="https://leetcode.com/problems/odd-even-linked-list/">328</a></td><td>Separate odd/even</td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="pattern-6-copying-cloning">Pattern 6: Copying &amp; Cloning</h2>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>27</td><td>Copy List with Random Pointer</td><td>Medium</td><td><a href="https://leetcode.com/problems/copy-list-with-random-pointer/">138</a></td><td>Interleaving or HashMap</td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="pattern-7-structural-variants">Pattern 7: Structural Variants</h2>
+<h3 id="doubly-linked-lists">Doubly Linked Lists</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>28</td><td>Flatten Multilevel Doubly Linked List</td><td>Medium</td><td><a href="https://leetcode.com/problems/flatten-a-multilevel-doubly-linked-list/">430</a></td><td>DFS with stack</td></tr>
+<tr><td>29</td><td>Design Browser History</td><td>Medium</td><td><a href="https://leetcode.com/problems/design-browser-history/">1472</a></td><td>DLL implementation</td></tr>
+</tbody></table></div>
+<h3 id="circular-linked-lists">Circular Linked Lists</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>30</td><td>Insert into Sorted Circular Linked List</td><td>Medium</td><td><a href="https://leetcode.com/problems/insert-into-a-sorted-circular-linked-list/">708</a></td><td>Handle 3 cases</td></tr>
+<tr><td>31</td><td>Find Winner of Circular Game</td><td>Medium</td><td><a href="https://leetcode.com/problems/find-the-winner-of-the-circular-game/">1823</a></td><td>Josephus problem</td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="pattern-8-list-backed-data-structures">Pattern 8: List-Backed Data Structures</h2>
+<h3 id="stack-queue">Stack &amp; Queue</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>32</td><td>Min Stack</td><td>Medium</td><td><a href="https://leetcode.com/problems/min-stack/">155</a></td><td>Track min at each node</td></tr>
+<tr><td>33</td><td>Design Circular Queue</td><td>Medium</td><td><a href="https://leetcode.com/problems/design-circular-queue/">622</a></td><td>Array or LL</td></tr>
+</tbody></table></div>
+<h3 id="cache-strategies">Cache Strategies</h3>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Problem</th><th>Difficulty</th><th>LeetCode</th><th>Notes</th></tr></thead><tbody>
+<tr><td>34</td><td>LRU Cache</td><td>Medium</td><td><a href="https://leetcode.com/problems/lru-cache/">146</a></td><td>DLL + HashMap ⭐</td></tr>
+<tr><td>35</td><td>LFU Cache</td><td>Hard</td><td><a href="https://leetcode.com/problems/lfu-cache/">460</a></td><td>Multiple DLLs</td></tr>
+</tbody></table></div>
+<hr />
+<h2 id="problem-difficulty-breakdown">Problem Difficulty Breakdown</h2>
+<h3 id="easy-master-these-first">Easy (Master These First) ✅</h3>
+<ol>
+<li>Reverse Linked List (206)</li>
+<li>Linked List Cycle (141)</li>
+<li>Middle of the Linked List (876)</li>
+<li>Merge Two Sorted Lists (21)</li>
+<li>Palindrome Linked List (234)</li>
+<li>Remove Linked List Elements (203)</li>
+</ol>
+<h3 id="medium-core-interview-questions">Medium (Core Interview Questions) 🔥</h3>
+<ol>
+<li><strong>Reverse Linked List II (92)</strong> - Sublist reversal</li>
+<li><strong>Remove Nth Node From End (19)</strong> - Two pointer with gap</li>
+<li><strong>Reorder List (143)</strong> - Multiple techniques</li>
+<li><strong>LRU Cache (146)</strong> - Very common in interviews</li>
+<li><strong>Copy List with Random Pointer (138)</strong> - Clever technique</li>
+<li><strong>Swap Nodes in Pairs (24)</strong> - Link manipulation</li>
+<li><strong>Partition List (86)</strong> - Two lists</li>
+<li><strong>Sort List (148)</strong> - Merge sort</li>
+<li><strong>Add Two Numbers (2)</strong> - Carry handling</li>
+<li><strong>Linked List Cycle II (142)</strong> - Floyd's extended</li>
+</ol>
+<h3 id="hard-advanced">Hard (Advanced) 💪</h3>
+<ol>
+<li><strong>Reverse Nodes in k-Group (25)</strong> - Complex reversal</li>
+<li><strong>Merge k Sorted Lists (23)</strong> - Heap usage</li>
+<li><strong>LFU Cache (460)</strong> - Complex data structure</li>
+</ol>
+<hr />
+<h2 id="study-plan">Study Plan</h2>
+<h3 id="week-1-foundations">Week 1: Foundations</h3>
+<ul>
+<li>Day 1-2: Traversal, insertion, deletion</li>
+<li>Day 3-4: Reversal (whole list, sublist)</li>
+<li>Day 5-6: Fast &amp; slow pointers</li>
+<li>Day 7: Review and practice</li>
+</ul>
+<h3 id="week-2-intermediate">Week 2: Intermediate</h3>
+<ul>
+<li>Day 8-9: Merge operations</li>
+<li>Day 10-11: Two pointer techniques</li>
+<li>Day 12-13: Sorting and partition</li>
+<li>Day 14: Review and practice</li>
+</ul>
+<h3 id="week-3-advanced">Week 3: Advanced</h3>
+<ul>
+<li>Day 15-16: Complex patterns (reorder, copy)</li>
+<li>Day 17-18: Data structures (LRU, stacks)</li>
+<li>Day 19-20: Doubly and circular lists</li>
+<li>Day 21: Mock interview practice</li>
+</ul>
+<hr />
+<h2 id="essential-problems-for-interviews-top-15">Essential Problems for Interviews (Top 15)</h2>
+<p>Must-know problems that cover all major patterns:</p>
+<ol>
+<li>⭐ Reverse Linked List (206)</li>
+<li>⭐ Linked List Cycle (141)</li>
+<li>⭐ Merge Two Sorted Lists (21)</li>
+<li>⭐ Remove Nth Node From End (19)</li>
+<li>⭐ Middle of Linked List (876)</li>
+<li>⭐ Palindrome Linked List (234)</li>
+<li>⭐ Reverse Linked List II (92)</li>
+<li>⭐ Reorder List (143)</li>
+<li>⭐ Swap Nodes in Pairs (24)</li>
+<li>⭐ Partition List (86)</li>
+<li>⭐ Copy List with Random Pointer (138)</li>
+<li>⭐ LRU Cache (146)</li>
+<li>⭐ Merge k Sorted Lists (23)</li>
+<li>⭐ Reverse Nodes in k-Group (25)</li>
+<li>⭐ Sort List (148)</li>
+</ol>
+<hr />
+<h2 id="additional-resources">Additional Resources</h2>
+<ul>
+<li><strong>NeetCode</strong>: <a href="https://neetcode.io/roadmap">Linked List Playlist</a></li>
+<li><strong>LeetCode</strong>: <a href="https://leetcode.com/explore/learn/card/linked-list/">Linked List Explore Card</a></li>
+<li><strong>AlgoExpert</strong>: Linked List Fundamentals</li>
+</ul>
+<hr />
+<p><a href="./Code_Templates.md">← Back to Code Templates</a> | <a href="./Interview_FAQs.md">Next: Interview FAQs →</a></p></article>
+        <div class="pager">
+          <a href="../02-linked-lists-patterns/index.html">← 🔗 Linked List Patterns - Detailed Guide</a>
+          <a href="../02-linked-lists-readme/index.html">🔗 Linked Lists - Complete Guide →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>DSA Interview Notes is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"📊 Arrays & Strings Patterns - Detailed Guide","track":"01_Arrays_Strings","text":"# 📊 Arrays & Strings Patterns - Detailed Guide Based on the most common interview patterns. --- ## Pattern 1: Two Pointers ### 1.1 Opposite Direction (Left-Right) **Concept**: One","url":"../01-arrays-strings-patterns/index.html"},{"title":"📊 Arrays & Strings - Complete Guide","track":"01_Arrays_Strings","text":"# 📊 Arrays & Strings - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [Common Patterns](#common-patterns) - [Files in This Topic]","url":"../01-arrays-strings-readme/index.html"},{"title":"🔗 Linked List - Code Templates","track":"02_Linked_Lists","text":"# 🔗 Linked List - Code Templates Quick-reference code snippets for common linked list operations. Copy and modify as needed! --- ## Basic Node Definition ### C++ Implementation ``","url":"../02-linked-lists-code-templates/index.html"},{"title":"🔗 Linked Lists - Interview FAQs","track":"02_Linked_Lists","text":"# 🔗 Linked Lists - Interview FAQs Common interview questions and best answers about linked lists. --- ## Conceptual Questions ### Q1: What is a linked list? How does it differ fro","url":"../02-linked-lists-interview-faqs/index.html"},{"title":"🔗 Linked List Patterns - Detailed Guide","track":"02_Linked_Lists","text":"# 🔗 Linked List Patterns - Detailed Guide ## Pattern Categories ### 1. Core Manipulation ### 2. Reversal Patterns ### 3. Two-Pointer Strategies ### 4. Merge & Partition ### 5. Sor","url":"../02-linked-lists-patterns/index.html"},{"title":"🔗 Linked Lists - Practice Problems","track":"02_Linked_Lists","text":"# 🔗 Linked Lists - Practice Problems Problems organized by pattern and difficulty level. --- ## Pattern 1: Core Manipulation ### Traversal & Cleanup | # | Problem | Difficulty | L","url":"./index.html"},{"title":"🔗 Linked Lists - Complete Guide","track":"02_Linked_Lists","text":"# 🔗 Linked Lists - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [When to Use](#when-to-use) - [Common Patterns](#common-pattern","url":"../02-linked-lists-readme/index.html"},{"title":"🥞 Stack - Complete Guide","track":"03_Stack","text":"# 🥞 Stack - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [Common Patterns](#common-patterns) - [Files in This Topic](#files-in-","url":"../03-stack-readme/index.html"},{"title":"🎯 Queue - Complete Guide","track":"04_Queue","text":"# 🎯 Queue - Complete Guide ## 📋 Table of Contents - [Overview](#overview) - [Key Concepts](#key-concepts) - [Common Patterns](#common-patterns) - [Files in This Topic](#files-in-","url":"../04-queue-readme/index.html"},{"title":"🔄 Recursion & Backtracking - Complete Guide","track":"05_Recursion_Backtracking","text":"# 🔄 Recursion & Backtracking - Complete Guide ## 📋 Overview **Recursion**: A function that calls itself to solve smaller instances of the same problem. **Backtracking**: Systemat","url":"../05-recursion-backtracking-readme/index.html"},{"title":"🌳 Tree - Complete Guide","track":"06_Tree","text":"# 🌳 Tree - Complete Guide ## 📋 Overview Trees are hierarchical data structures with a root node and child nodes. **Key Concepts:** - **Binary Tree**: Each node has at most 2 chil","url":"../06-tree-readme/index.html"},{"title":"🕸️ Graph - Complete Guide","track":"07_Graph","text":"# 🕸️ Graph - Complete Guide ## 📋 Overview Graphs represent relationships between objects using vertices (nodes) and edges (connections). **Types:** - **Directed vs Undirected**: ","url":"../07-graph-readme/index.html"},{"title":"⛰️ Heap & Priority Queue - Complete Guide","track":"08_Heap_PriorityQueue","text":"# ⛰️ Heap & Priority Queue - Complete Guide ## 📋 Overview A **Heap** is a complete binary tree where each node satisfies the heap property: - **Min Heap**: Parent ≤ Children - **M","url":"../08-heap-priorityqueue-readme/index.html"},{"title":"#️⃣ Hashing - Complete Guide","track":"09_Hashing","text":"# #️⃣ Hashing - Complete Guide ## 📋 Overview **Hash Table** (Hash Map/Set) provides O(1) average-case lookup, insertion, and deletion. **Key Concepts**: - **Hash Function**: Maps ","url":"../09-hashing-readme/index.html"},{"title":"🌲 Trie - Complete Guide","track":"10_Trie","text":"# 🌲 Trie - Complete Guide ## 📋 Overview A **Trie** (prefix tree) is a tree-like data structure for storing strings where each path from root to node represents a string prefix. *","url":"../10-trie-readme/index.html"},{"title":"💎 Dynamic Programming - Complete Guide","track":"11_Dynamic_Programming","text":"# 💎 Dynamic Programming - Complete Guide ## 📋 Overview **Dynamic Programming** solves problems by breaking them into overlapping subproblems and storing results to avoid recomput","url":"../11-dynamic-programming-readme/index.html"},{"title":"💰 Greedy Algorithms - Complete Guide","track":"12_Greedy","text":"# 💰 Greedy Algorithms - Complete Guide ## 📋 Overview **Greedy** algorithms make locally optimal choices at each step, hoping to find a global optimum. **Key Property**: **Greedy ","url":"../12-greedy-readme/index.html"},{"title":"🔍 Sorting & Searching - Complete Guide","track":"13_Sorting_Searching","text":"# 🔍 Sorting & Searching - Complete Guide ## 📋 Sorting Algorithms ### Quick Reference | Algorithm | Best | Average | Worst | Space | Stable | |-----------|------|---------|-------","url":"../13-sorting-searching-readme/index.html"},{"title":"🔢 Bit Manipulation - Complete Guide","track":"14_Bit_Manipulation","text":"# 🔢 Bit Manipulation - Complete Guide ## 📋 Basic Operations ```cpp // AND: Both bits must be 1 a & b; // 5 & 3 = 1 (101 & 011 = 001) // OR: At least one bit is 1 a | b; // 5 | 3 ","url":"../14-bit-manipulation-readme/index.html"},{"title":"📐 Math & Number Theory - Complete Guide","track":"15_Math_Number_Theory","text":"# 📐 Math & Number Theory - Complete Guide ## 📋 Common Operations ### GCD (Greatest Common Divisor) ```cpp #include <numeric> int gcd(int a, int b) { return std::gcd(a, b); } int ","url":"../15-math-number-theory-readme/index.html"},{"title":"GRAPH","track":"Overview","text":"Graph Pattern │ ├── Graph Traversal │ ├── BFS │ └── DFS │ ├── Connectivity Problems │ ├── Number of Islands │ ├── Connected Components │ └── Friend Circles │ ├── Cycle Detection │ ","url":"../graph/index.html"},{"title":"HASHING","track":"Overview","text":"Hashing Pattern │ ├── Frequency Counting │ ├── Two Sum │ ├── Group Anagrams │ └── Top K Frequent Elements │ ├── Prefix Sum + HashMap │ ├── Subarray Sum Equals K │ ├── Continuous Su","url":"../hashing/index.html"},{"title":"HEAP  PRIORITY QUEUE","track":"Overview","text":"Heap Pattern │ ├── K-Element Problems │ ├── Kth Largest Element │ ├── Top K Frequent Elements │ └── K Closest Points │ ├── Streaming Problems │ ├── Median From Data Stream │ └── Co","url":"../heap-priority-queue/index.html"},{"title":"QUEUE","track":"Overview","text":"Queue Pattern │ ├── Basic Queue Design │ ├── Implement Queue Using Stacks │ └── Design Circular Queue │ ├── BFS / Level Order Processing │ ├── Binary Tree Level Order │ ├── Rotting","url":"../queue/index.html"},{"title":"DSA Interview Preparation - Complete Revision Notes","track":"Overview","text":"# DSA Interview Preparation - Complete Revision Notes Welcome to the DSA Interview Questions repository. This guide is a pattern-first revision map for coding interviews: data stru","url":"../readme/index.html"},{"title":"Stack.md","track":"Overview","text":"Stack Pattern │ ├── Basic Stack Simulation │ ├── Valid Parentheses │ ├── Implement Stack Using Queue │ └── Min Stack │ ├── Expression Evaluation │ ├── Infix → Postfix / Prefix │ ├─","url":"../stack-md/index.html"},{"title":"TREE","track":"Overview","text":"Tree Pattern │ ├── Traversal Techniques │ ├── DFS Traversals │ │ ├── Preorder │ │ ├── Inorder │ │ └── Postorder │ │ │ └── BFS Traversal │ └── Level Order Variants │ ├── Tree Constr","url":"../tree/index.html"},{"title":"TRIE","track":"Overview","text":"Trie Pattern │ ├── Prefix Searching │ ├── Implement Trie │ ├── Search Suggestions │ └── Longest Common Prefix │ ├── Word Search │ ├── Word Search II │ └── Dictionary Search │ └── B","url":"../trie/index.html"},{"title":"⏱️ Complexity Cheatsheet","track":"_Resources","text":"# ⏱️ Complexity Cheatsheet Quick reference for time and space complexity of common operations. --- ## Arrays | Operation | Time | Space | |-----------|------|-------| | Access | O(","url":"../resources-complexity-cheatsheet/index.html"},{"title":"💡 Interview Tips & Strategies","track":"_Resources","text":"# 💡 Interview Tips & Strategies Proven strategies for acing technical coding interviews. --- ## Before the Interview ### 1. Preparation Strategy **Study Plan (8 weeks)**: - **Week","url":"../resources-interview-tips/index.html"},{"title":"🎯 Pattern Recognition Guide","track":"_Resources","text":"# 🎯 Pattern Recognition Guide How to identify which data structure or algorithm pattern to use. --- ## Problem Keywords → Pattern Mapping ### Array & String Keywords | Keywords | ","url":"../resources-pattern-recognition/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
